@@ -1,0 +1,63 @@
+brand,family,official_release,confidence,source,arena_first,open_weight,n_arena_versions,arena_lag_days,t0
+openai,gpt-3.5,2022-11-30,high,ChatGPT launch; pre-window,2023-12-06,False,2,371,2022-11-30
+openai,gpt-4,2023-03-14,high,OpenAI blog,2023-12-06,False,2,267,2023-03-14
+openai,gpt-4-turbo,2023-11-06,high,DevDay,2024-02-02,False,5,88,2023-11-06
+openai,gpt-4o,2024-05-13,high,OpenAI blog,2024-05-15,False,5,2,2024-05-13
+openai,gpt-4.1,2025-04-14,high,OpenAI blog,2025-04-23,False,3,9,2025-04-14
+openai,gpt-4.5,2025-02-27,high,OpenAI blog,2025-03-03,False,1,4,2025-02-27
+openai,o-series,2024-09-12,high,o1-preview,2024-09-17,False,7,5,2024-09-12
+openai,gpt-5,2025-08-07,high,OpenAI blog,2025-08-07,False,22,0,2025-08-07
+openai,gpt-6,2026-09-03,med,GPT-6 Astra limited preview; Wikipedia,2026-09-11,False,4,8,2026-09-03
+openai,gpt-oss,2025-08-05,high,OpenAI blog,2025-08-07,True,2,2,2025-08-05
+anthropic,claude-3,2024-03-04,high,Anthropic,2024-03-07,False,3,3,2024-03-04
+anthropic,claude-3.5,2024-06-20,high,Anthropic,2024-06-23,False,6,3,2024-06-20
+anthropic,claude-3.7,2025-02-24,high,Anthropic,2025-02-27,False,4,3,2025-02-24
+anthropic,claude-4,2025-05-22,high,Anthropic,2025-06-01,False,39,10,2025-05-22
+anthropic,claude-5,2026-06-01,low,"Fable 5 public 'June 2026', exact day unverified; redeployed 2026-07-01",2026-06-10,False,10,9,2026-06-01
+gemini,palm-bard,2023-05-10,high,"PaLM 2, Google I/O",2023-05-22,False,1,12,2023-05-10
+gemini,gemini-1,2023-12-06,high,Google,2023-12-15,False,3,9,2023-12-06
+gemini,gemini-1.5,2024-02-15,high,Google,2024-05-27,False,7,102,2024-02-15
+gemini,gemini-2,2024-12-11,high,2.0 Flash experimental,2025-02-05,False,2,56,2024-12-11
+gemini,gemini-2.5,2025-03-25,high,Google,2025-06-18,False,7,85,2025-03-25
+gemini,gemini-3,2025-11-18,med,Gemini 3 Pro launch,2025-11-16,False,14,-2,2025-11-18
+gemini,gemini-4,2026-09-30,med,"Gemini 4 Argon, limited access",2026-09-30,False,2,0,2026-09-30
+gemma,gemma-1,2024-02-21,high,Google,2024-03-05,True,4,13,2024-02-21
+gemma,gemma-2,2024-06-27,high,Google,2024-06-29,True,3,2,2024-06-27
+gemma,gemma-3,2025-03-12,high,Google,2025-03-11,True,4,-1,2025-03-12
+gemma,gemma-4,2026-04-02,med,Google blog,2026-03-31,True,2,-2,2026-04-02
+llama,llama-1,2023-02-24,high,Meta; pre-window,2023-05-08,True,1,73,2023-02-24
+llama,llama-2,2023-07-18,high,Meta,2023-08-02,True,7,15,2023-07-18
+llama,llama-3,2024-04-18,high,Meta,2024-04-18,True,2,0,2024-04-18
+llama,llama-3.x,2024-07-23,high,Llama 3.1,2024-07-30,True,8,7,2024-07-23
+llama,llama-4,2025-04-05,high,Meta,2025-04-09,True,2,4,2025-04-05
+llama,muse,2026-04-08,med,"Muse Spark, Meta MSL blog",2026-04-09,False,6,1,2026-04-08
+deepseek,deepseek-v1v2,2023-11-29,high,DeepSeek LLM 67B; V2 = 2024-05-06,2024-02-02,True,4,65,2023-11-29
+deepseek,deepseek-v3,2024-12-26,high,DeepSeek,2024-12-30,True,10,4,2024-12-26
+deepseek,deepseek-r1,2025-01-20,high,DeepSeek,2025-01-24,True,2,4,2025-01-20
+deepseek,deepseek-v4,2026-04-24,med,V4 preview; Wikipedia,2026-04-23,True,11,-1,2026-04-24
+qwen,qwen-1,2023-08-03,high,Qwen-7B,2023-11-08,True,1,97,2023-08-03
+qwen,qwen1.5,2024-02-05,high,Qwen blog,2024-02-15,True,6,10,2024-02-05
+qwen,qwen2,2024-06-07,high,Qwen blog,2024-06-06,True,1,-1,2024-06-07
+qwen,qwen2.5,2024-09-19,high,Qwen blog,2024-09-27,False,6,8,2024-09-19
+qwen,qwq,2024-11-28,high,QwQ-32B-Preview,2024-12-01,True,2,3,2024-11-28
+qwen,qwen3,2025-04-29,high,Qwen blog,2025-05-05,True,15,6,2025-04-29
+qwen,qwen3.5+,2026-02-16,med,Qwen3.5 open weights,2026-02-19,False,12,3,2026-02-16
+grok,grok-2,2024-08-13,high,xAI,2024-08-23,False,2,10,2024-08-13
+grok,grok-3,2025-02-17,high,xAI,2025-03-03,False,3,14,2025-02-17
+grok,grok-4,2025-07-09,high,xAI,2025-07-15,False,17,6,2025-07-09
+mistral,mistral-open,2023-09-27,high,Mistral 7B,2023-10-02,True,5,5,2023-09-27
+mistral,mistral-large,2024-02-26,high,Mistral,2024-03-05,True,6,8,2024-02-26
+mistral,mistral-medium,2023-12-11,med,Medium via La Plateforme; Medium 3 = 2025-05-07,2024-01-09,False,7,29,2023-12-11
+mistral,mistral-small,2024-02-26,med,first Small API; arena only has 2501+,2025-02-11,True,4,351,2024-02-26
+glm,glm-4,2024-01-16,high,Zhipu,2026-05-12,False,3,847,2024-01-16
+glm,glm-4.5,2025-07-28,high,Z.ai,2025-08-04,True,7,7,2025-07-28
+glm,glm-5,2026-02-11,med,Z.ai; SCMP,2026-02-10,True,6,-1,2026-02-11
+kimi,kimi-k2,2025-07-11,high,Moonshot,2025-07-17,True,8,6,2025-07-11
+kimi,kimi-k3,2026-07-16,med,Wikipedia; open weights 07-27,2026-07-16,False,2,0,2026-07-16
+phi,phi-3,2024-04-23,high,Microsoft,2024-04-26,True,5,3,2024-04-23
+phi,phi-4,2024-12-12,high,Microsoft,2025-01-19,True,1,38,2024-12-12
+cohere,command,2024-03-11,high,Command R,2024-03-27,True,7,16,2024-03-11
+cohere,aya,2024-02-13,med,Aya 101; Aya Expanse = 2024-10-24,2024-11-22,True,4,283,2024-02-13
+minimax,minimax-m,2025-01-15,med,MiniMax-01; M1 = 2025-06-16,2025-06-24,True,6,160,2025-01-15
+hunyuan,hunyuan,2023-09-07,med,Hunyuan announced; Hunyuan-Large open = 2024-11-05,2024-11-12,False,12,432,2023-09-07
+nemotron,nemotron,2023-11-15,low,Nemotron-3 8B; Nemotron-4 340B = 2024-06-14,2024-01-09,True,15,55,2023-11-15

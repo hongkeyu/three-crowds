@@ -1,0 +1,193 @@
+# ModelRegistry seed v0 — brand → family → (arena / wiki / arxiv)
+#
+# Conventions
+#   arena_org     : value of `organization` column in lmarena leaderboard-dataset
+#   arena_regex   : matched against NORMALIZED arena model_name
+#                   normalize(): lowercase, "(" ")" "," and spaces → "-", collapse "--"
+#                   e.g. "GPT-4o (2024-05-13)" → "gpt-4o-2024-05-13"
+#                   (the dataset has BOTH display names and slugs for the same model;
+#                    normalization makes them collide → dedupe on (family, date))
+#   arxiv         : Python regex, CASE-SENSITIVE unless it starts with (?i)
+#   brand.arxiv   : version-less mentions ("Claude", "ChatGPT") — count at BRAND level only
+#   arxiv_exclude : if any matches within ±60 chars of a hit, drop the hit
+#   wiki          : English Wikipedia titles (incl. old names / redirects) — summed at brand level
+#   open_weight   : null = derive from leaderboard `license` column (Proprietary → false)
+#
+# TODO(review) marks are the spots I'm least sure about.
+
+brands:
+
+  openai:
+    arena_org: openai
+    wiki: [ChatGPT, Chatgpt, Chat GPT, Chat gpt, Chat-GPT, 'Chat Generative Pre-trained Transformer +',
+           GPT-4, GPT-4 Turbo, GPT-4o, GPT-4o mini, GPT-4.1, GPT-4.5, GPT-5, 'GPT (OpenAI model)',
+           OpenAI o1, 'O1 (generative pre-trained transformer)', OpenAI o3, GPT-OSS]
+    # NOT included (products/features, not models): ChatGPT Search, SearchGPT, ChatGPT Plus, ChatGPT agent,
+    #   ChatGPT Health, OpenAI Operator, Q*, 'Products and applications of OpenAI'   TODO(review)
+    arxiv: ['\bChatGPT\b', '\bGPT-?(?:3\.5|4|5)\b']   # bare "OpenAI" dropped: it names the company (e.g. lists of labs), not a model
+    families:
+      gpt-3.5:     {arena_regex: '^gpt-3\.5',                      arxiv: ['\bGPT-?3\.5(?:[- ]?[Tt]urbo)?\b']}
+      gpt-4:       {arena_regex: '^gpt-4-(0314|0613)',             arxiv: ['\bGPT-?4\b(?!\.\d|[- ]?[Tt]urbo)']}
+      gpt-4-turbo: {arena_regex: '^gpt-4-(turbo|0125|1106)',       arxiv: ['\bGPT-?4[- ]?[Tt]urbo\b']}
+      gpt-4o:      {arena_regex: '^(gpt-4o|chatgpt-4o)',           arxiv: ['\bGPT-?4o\b', '\bChatGPT-?4o\b']}
+      gpt-4.1:     {arena_regex: '^gpt-4\.1',                      arxiv: ['\bGPT-?4\.1\b']}
+      gpt-4.5:     {arena_regex: '^gpt-4\.5',                      arxiv: ['\bGPT-?4\.5\b']}
+      o-series:    {arena_regex: '^o[134](-|$)',                   arxiv: ['\bo[134](?:-mini|-preview|-pro)?\b(?!\()']}  # TODO(review): lowercase "o1" — check KWIC precision
+      gpt-5:       {arena_regex: '^gpt-5',                         arxiv: ['\bGPT-?5(?:\.\d)?\b']}
+      gpt-6:       {arena_regex: '^gpt-6',                         arxiv: ['\bGPT-?6(?:\.\d)?\b']}
+      gpt-oss:     {arena_regex: '^gpt-oss',                       arxiv: ['(?i)\bgpt-oss\b']}
+
+  anthropic:
+    arena_org: anthropic
+    wiki: ['Claude (language model)', 'Claude (AI)', 'Claude AI', 'Claude 3.5']
+    # NOT included: Claude Code, Claude Cowork (products), Constitutional AI (method)   TODO(review)
+    arxiv: ['\bClaude\b']
+    arxiv_exclude: ['Claude Shannon', 'Claude E\. Shannon', 'Monet', 'L[ée]vi-Strauss', 'Debussy', 'Bernard']
+    families:
+      claude-3:   {arena_regex: '^claude-3-(opus|sonnet|haiku)',      arxiv: ['\bClaude[- ]?3\b(?![.-][57])']}
+      claude-3.5: {arena_regex: '^claude-3[.-]5-',                    arxiv: ['\bClaude[- ]?3[.-]5\b']}
+      claude-3.7: {arena_regex: '^claude-3[.-]7-',                    arxiv: ['\bClaude[- ]?3[.-]7\b']}
+      claude-4:   {arena_regex: '^claude-(opus|sonnet|haiku)-4',      arxiv: ['\bClaude[- ](?:(?:Opus|Sonnet|Haiku)[- ])?4(?:[.-]\d)?\b']}
+      claude-5:   {arena_regex: '^claude-(opus|sonnet|haiku|fable)-5', arxiv: ['\bClaude[- ](?:(?:Opus|Sonnet|Haiku|Fable)[- ])?5(?:[.-]\d)?\b']}
+
+  gemini:
+    arena_org: google
+    wiki: ['Bard (chatbot)', 'Google Bard', 'Bard (Google chatbot)', 'Gemini (chatbot)', 'Google Gemini',
+           'Gemini (language model)', 'Gemini AI']
+    # NOT included: Nano Banana (image model), 'Google Gemini image generation controversy'   TODO(review)
+    arxiv: ['\bGemini\b', '\bBard\b']
+    arxiv_exclude: ['Eurocrypt', 'Bootle', 'zero-knowledge', 'Project Gemini', 'Gemini (?:mission|spacecraft|capsule|program|Observatory|telescope|North|South)', 'GMOS', 'zodiac']
+    families:
+      palm-bard:  {arena_regex: '^palm',                         arxiv: ['\bPaLM[- ]?2\b']}
+      gemini-1:   {arena_regex: '^gemini-(pro|advanced)',        arxiv: ['\bGemini[- ](?:1\.0|Pro|Ultra|Nano)\b']}   # TODO(review): "Gemini Pro" also exists for 1.5/2.5 — order matters, match versioned first
+      gemini-1.5: {arena_regex: '^gemini-1\.5',                  arxiv: ['\bGemini[- ]1\.5\b']}
+      gemini-2:   {arena_regex: '^gemini-2\.0',                  arxiv: ['\bGemini[- ]2(?:\.0)?\b(?!\.5)']}
+      gemini-2.5: {arena_regex: '^gemini-2\.5',                  arxiv: ['\bGemini[- ]2\.5\b']}
+      gemini-3:   {arena_regex: '^gemini-3',                     arxiv: ['\bGemini[- ]3(?:\.\d)?\b']}
+      gemini-4:   {arena_regex: '^gemini-4',                     arxiv: ['\bGemini[- ]4(?:\.\d)?\b']}
+
+  gemma:        # separate brand: open-weight, different audience from Gemini
+    arena_org: google
+    wiki: ['Gemma (language model)']
+    arxiv: ['\bGemma\b']
+    families:
+      gemma-1: {arena_regex: '^gemma-(1\.1-|2b|7b)',  arxiv: ['\bGemma[- ](?:2B|7B|1\.1)\b']}
+      gemma-2: {arena_regex: '^gemma-2-',             arxiv: ['\bGemma[- ]?2\b']}
+      gemma-3: {arena_regex: '^gemma-3',              arxiv: ['\bGemma[- ]?3n?\b']}
+      gemma-4: {arena_regex: '^gemma-4',              arxiv: ['\bGemma[- ]?4\b']}
+
+  llama:
+    arena_org: meta
+    wiki: ['Llama (language model)', LLaMA, Llama 3.1]
+    arxiv: ['\b(?:LLaMA|Llama)\b']            # case-sensitive: lowercase "llama" (animal) never matches
+    arxiv_exclude: ['camelid', 'alpacas?\b(?! ?\d)', 'Andes', 'wool']
+    families:
+      llama-1:   {arena_regex: '^llama-13b',                 arxiv: ['\b(?:LLaMA|Llama)[- ]?v?1\b']}   # bare "LLaMA" = brand only (papers use it for the whole line)
+      llama-2:   {arena_regex: '^(llama-2|codellama|code-llama)', arxiv: ['\b(?:LLaMA|Llama)[- ]?v?2\b', '\bCode ?Llama\b']}
+      llama-3:   {arena_regex: '^llama-3-',                  arxiv: ['\b(?:LLaMA|Llama)[- ]?3\b(?!\.\d)']}
+      llama-3.x: {arena_regex: '^llama-3\.[123]',            arxiv: ['\b(?:LLaMA|Llama)[- ]?3\.[123]\b']}
+      llama-4:   {arena_regex: '^llama-4',                   arxiv: ['\b(?:LLaMA|Llama)[- ]?4\b']}
+      muse:      {arena_regex: '^muse',                      arxiv: ['\bMuse[- ](?:Spark|Glimmer|Wonder)\b']}   # TODO(review): Meta's closed line — keep under llama brand or split?
+
+  deepseek:
+    arena_org: deepseek
+    wiki: [DeepSeek, Deepseek, 'DeepSeek (chatbot)', DeepSeek-R1]   # article only exists from 2024-11 → treat earlier months as 0, not missing
+    arxiv: ['(?i)\bdeepseek\b']
+    families:
+      deepseek-v1v2: {arena_regex: '^deepseek-(llm|coder-v2|v2)', arxiv: ['\bDeepSeek[- ](?:LLM|Coder(?:[- ]V2)?|V2(?:\.5)?)\b']}
+      deepseek-v3:   {arena_regex: '^deepseek-v3',                arxiv: ['\bDeepSeek[- ]?V3(?:\.\d)?\b']}
+      deepseek-r1:   {arena_regex: '^deepseek-r1',                arxiv: ['\bDeepSeek[- ]?R1\b']}
+      deepseek-v4:   {arena_regex: '^deepseek-v4',                arxiv: ['\bDeepSeek[- ]?V4(?:\.\d)?\b']}
+
+  qwen:
+    arena_org: alibaba
+    wiki: [Qwen]
+    arxiv: ['\bQwen\b', '\bQwQ\b']
+    families:
+      qwen-1:    {arena_regex: '^qwen-14b',                arxiv: ['\bQwen[- ](?:7B|14B|72B)\b']}
+      qwen1.5:   {arena_regex: '^qwen1\.5',                arxiv: ['\bQwen[- ]?1\.5\b']}
+      qwen2:     {arena_regex: '^qwen2-',                  arxiv: ['\bQwen[- ]?2\b(?!\.)']}
+      qwen2.5:   {arena_regex: '^(qwen2\.5|qwen-max|qwen-plus)', arxiv: ['\bQwen[- ]?2\.5\b']}
+      qwq:       {arena_regex: '^qwq',                     arxiv: ['\bQwQ\b']}
+      qwen3:     {arena_regex: '^qwen3-',                  arxiv: ['\bQwen[- ]?3\b(?!\.)']}
+      qwen3.5+:  {arena_regex: '^qwen3\.[5-9]',            arxiv: ['\bQwen[- ]?3\.[5-9]\b']}
+
+  grok:
+    arena_org: xai
+    wiki: ['Grok (chatbot)']   # NOT included: Aurora (image model), MechaHitler (incident), Grok Build   TODO(review)
+    arxiv: ['\bGrok\b']                       # capital G only; "grok"/"grokking" excluded by case + \b
+    families:
+      grok-2: {arena_regex: '^grok-2', arxiv: ['\bGrok[- ]?2\b']}
+      grok-3: {arena_regex: '^grok-3', arxiv: ['\bGrok[- ]?3\b']}
+      grok-4: {arena_regex: '^grok-4', arxiv: ['\bGrok[- ]?4(?:\.\d+)?\b']}
+
+  mistral:
+    arena_org: mistral
+    wiki: ['Mistral AI']
+    arxiv: ['\bMistral\b', '\bMixtral\b']
+    arxiv_exclude: ['mistral wind', 'Rh[oô]ne']
+    families:
+      mistral-open: {arena_regex: '^(mistral-7b|mixtral|ministral)', arxiv: ['\bMistral[- ]7B\b', '\bMixtral\b', '\bMinistral\b']}
+      mistral-large: {arena_regex: '^mistral-large',                arxiv: ['\bMistral[- ]Large\b']}
+      mistral-medium: {arena_regex: '^(mistral-medium|magistral)',  arxiv: ['\bMistral[- ]Medium\b', '\bMagistral\b']}
+      mistral-small: {arena_regex: '^mistral-small',                arxiv: ['\bMistral[- ]Small\b']}
+
+  glm:
+    arena_org: zai
+    wiki: ['Zhipu AI', Z.ai]   # company articles (no model article exists)
+    arxiv: ['\bChatGLM\d?\b']                 # !! bare "GLM" = generalized linear model — NEVER count it
+    families:
+      glm-4:   {arena_regex: '^glm-4(-|$)',     arxiv: ['\bGLM-4\b(?!\.\d)']}
+      glm-4.5: {arena_regex: '^glm-4\.[5-9]',   arxiv: ['\bGLM-4\.[5-9]V?\b']}
+      glm-5:   {arena_regex: '^glm-5',          arxiv: ['\bGLM-5(?:\.\d)?V?\b']}
+
+  kimi:
+    arena_org: moonshot
+    wiki: ['Moonshot AI', 'Kimi (chatbot)', 'Kimi (AI)', Kimi K3]
+    arxiv: ['\bKimi\b']
+    arxiv_exclude: ['R[äa]ikk[öo]nen']
+    families:
+      kimi-k2: {arena_regex: '^kimi-k2', arxiv: ['\bKimi[- ]?K2(?:\.\d)?\b']}
+      kimi-k3: {arena_regex: '^kimi-k3', arxiv: ['\bKimi[- ]?K3(?:\.\d)?\b']}
+
+  phi:
+    arena_org: microsoft
+    wiki: []                                  # no English article → excluded from public-layer analyses
+    arxiv: []                                 # !! bare "Phi"/"phi" = phi coefficient, golden ratio… version-only
+    families:
+      phi-3: {arena_regex: '^phi-3', arxiv: ['\bPhi-3(?:\.5)?\b']}
+      phi-4: {arena_regex: '^phi-4', arxiv: ['\bPhi-4\b']}
+
+  cohere:
+    arena_org: cohere
+    wiki: [Cohere]
+    arxiv: ['\bCohere\b']
+    families:
+      command: {arena_regex: '^command-',          arxiv: ['\bCommand[- ]R\+?', '\bCommand[- ]A\b(?=.{0,80}Cohere)']}  # TODO(review): "Command A" is a common phrase
+      aya:     {arena_regex: '^(c4ai-)?aya',       arxiv: ['\bAya[- ](?:Expanse|23|101|Vision)\b']}
+
+  minimax:
+    arena_org: minimax
+    wiki: ['MiniMax (company)', MiniMax Group]
+    arxiv: []                                 # !! "minimax" = minimax optimization / game theory — version-only
+    families:
+      minimax-m: {arena_regex: '^minimax-m', arxiv: ['\bMiniMax[- ]?(?:M[123](?:\.\d)?|Text-01|01)\b']}
+
+  hunyuan:
+    arena_org: tencent
+    wiki: []                                  # no article (only 'Hunyuan County' — a place!) → no public layer
+    arxiv: ['(?i)\bhunyuan\b']                # TODO(review): also matches HunyuanVideo/DiT (non-LLM) via "Hunyuan-DiT"
+    families:
+      hunyuan: {arena_regex: '^(hunyuan|hy3)', arxiv: ['(?i)\bhunyuan[- ](?:large|turbos?|t1|standard)\b']}
+
+  nemotron:
+    arena_org: nvidia
+    wiki: [Nemotron]   # article only from 2026-03
+    arxiv: ['\bNemotron\b']
+    families:
+      nemotron: {arena_regex: 'nemotron|steerlm', arxiv: ['\bNemotron(?:-4|-3(?:\.5)?)?\b']}
+
+# Dropped on purpose (long tail / 2023-only / no org): Vicuna, Zephyr, Yi, Reka, Jamba, DBRX,
+# Starling, OpenChat, Tulu, Hermes, InternLM, Athene, WizardLM, IBM Granite, Amazon Nova,
+# Xiaomi MiMo, Baidu ERNIE, StepFun, Meituan LongCat, Ant Ling.
+# TODO(review): Amazon / Baidu / Xiaomi have 16–20 arena entries each — add if you want more brands.
