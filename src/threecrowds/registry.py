@@ -139,6 +139,26 @@ class ModelRegistry:
                     return True
         return False
 
+    def find_spans(self, text: str) -> list[tuple[int, int, str]]:
+        """(start, end, label) for every non-excluded match; label = family, or brand for
+        version-less hits. Used to highlight matches for the manual precision check."""
+        spans = []
+        for brand in self.brands.values():
+            pats = [(f.name, p) for f in brand.families.values() for p in f.text_patterns]
+            pats += [(brand.name, p) for p in brand.text_patterns]
+            for label, p in pats:
+                for m in p.finditer(text):
+                    if not self._excluded(brand, text, m.start(), m.end()):
+                        spans.append((m.start(), m.end(), label))
+        # overlapping matches: keep the longest (a family hit beats the brand hit inside it)
+        spans.sort(key=lambda s: (s[0], -(s[1] - s[0])))
+        kept, last_end = [], -1
+        for s in spans:
+            if s[0] >= last_end:
+                kept.append(s)
+                last_end = s[1]
+        return kept
+
     def find_mentions(self, text: str) -> Mentions:
         """Families and brands mentioned in ``text``.
 

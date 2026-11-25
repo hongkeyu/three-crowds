@@ -1,0 +1,15 @@
+brand,tp,fp,fn,precision,recall_unweighted
+anthropic,13,0,0,1.0,1.0
+deepseek,14,0,0,1.0,1.0
+gemini,8,0,0,1.0,1.0
+gemma,7,0,0,1.0,1.0
+glm,1,0,0,1.0,1.0
+grok,1,0,0,1.0,1.0
+kimi,1,0,0,1.0,1.0
+llama,32,0,0,1.0,1.0
+minimax,1,0,0,1.0,1.0
+mistral,5,0,0,1.0,1.0
+nemotron,2,0,0,1.0,1.0
+openai,61,0,0,1.0,1.0
+phi,2,0,0,1.0,1.0
+qwen,36,0,0,1.0,1.0
