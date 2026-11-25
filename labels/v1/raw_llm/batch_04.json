@@ -1,0 +1,125 @@
+[
+ {
+  "sample_id": "S080",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-2 is not a listed family; ignored"
+ },
+ {
+  "sample_id": "S081",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S082",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S083",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S084",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S085",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S086",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S087",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S088",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S089",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S090",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S091",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S092",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S093",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-2 is not a listed family; ignored"
+ },
+ {
+  "sample_id": "S094",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S095",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-5.4-mini correctly labelled gpt-5"
+ },
+ {
+  "sample_id": "S096",
+  "wrong": [],
+  "missed": [
+   "claude-3.5",
+   "gpt-4"
+  ],
+  "note": "Versions are identifiable: 'Claude AI (Sonnet 3.5)' is claude-3.5, and 'ChatGPT4.0' / 'ChatGPT-4.0' is gpt-4. The brand labels are under-specified rather than the wrong brand, so not marked wrong"
+ },
+ {
+  "sample_id": "S097",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S098",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S099",
+  "wrong": [],
+  "missed": [],
+  "note": "LLaMA has no version, so the brand label is correct"
+ }
+]

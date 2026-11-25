@@ -1,0 +1,128 @@
+[
+ {
+  "sample_id": "S120",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S121",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S122",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S123",
+  "wrong": [],
+  "missed": [],
+  "note": "BioGPT is not an OpenAI model; correctly ignored"
+ },
+ {
+  "sample_id": "S124",
+  "wrong": [],
+  "missed": [],
+  "note": "Qwen-Math-7B has no version in the text, so brand label is right"
+ },
+ {
+  "sample_id": "S125",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S126",
+  "wrong": [
+   "mistral"
+  ],
+  "missed": [
+   "mistral-open"
+  ],
+  "note": "Mistral NeMo is an identifiable open-weight model, so family mistral-open rather than brand label; judgment call"
+ },
+ {
+  "sample_id": "S127",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S128",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S129",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S130",
+  "wrong": [],
+  "missed": [],
+  "note": "OpenCUA-72B is not in the label list"
+ },
+ {
+  "sample_id": "S131",
+  "wrong": [],
+  "missed": [],
+  "note": "Bare 'Qwen' mentions refer back to Qwen3.8; brand label acceptable"
+ },
+ {
+  "sample_id": "S132",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S133",
+  "wrong": [],
+  "missed": [
+   "openai"
+  ],
+  "note": "Version-less 'GPT' listed as a model family alongside DeepSeek and Llama; ambiguous but counted as openai brand"
+ },
+ {
+  "sample_id": "S134",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S135",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S136",
+  "wrong": [],
+  "missed": [],
+  "note": "llama.cpp is an inference engine, not a Llama model; correctly not detected"
+ },
+ {
+  "sample_id": "S137",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S138",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S139",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

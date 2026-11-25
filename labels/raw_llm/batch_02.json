@@ -1,0 +1,126 @@
+[
+ {
+  "sample_id": "S040",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S041",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S042",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S043",
+  "wrong": [],
+  "missed": [],
+  "note": "OpenScholar/PaperQA2 not in listed brands"
+ },
+ {
+  "sample_id": "S044",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S045",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S046",
+  "wrong": [],
+  "missed": [
+   "gemma"
+  ],
+  "note": "DiffusionGemma is a Gemma-brand model with no identifiable version; Whisper not in list"
+ },
+ {
+  "sample_id": "S047",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S048",
+  "wrong": [],
+  "missed": [
+   "llama-2"
+  ],
+  "note": "'LLaMA-1/-2' also names LLaMA-2; Gemini-Pro as gemini-1 is consistent with the paper's era"
+ },
+ {
+  "sample_id": "S049",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S050",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S051",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S052",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S053",
+  "wrong": [],
+  "missed": [],
+  "note": "ChatGPT as version-less openai brand mention"
+ },
+ {
+  "sample_id": "S054",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S055",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S056",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S057",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S058",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S059",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

@@ -1,0 +1,125 @@
+[
+ {
+  "sample_id": "S080",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S081",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S082",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S083",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S084",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S085",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S086",
+  "wrong": [],
+  "missed": [],
+  "note": "GLM-4.7 mapped to glm-4.5; accepted as nearest family (4.5+ line)"
+ },
+ {
+  "sample_id": "S087",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S088",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S089",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S090",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S091",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S092",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S093",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S094",
+  "wrong": [],
+  "missed": [
+   "phi-4",
+   "qwen2.5"
+  ],
+  "note": "phi4:reasoning14B and qwen2.5-coder:32B (ollama-style tags) not detected"
+ },
+ {
+  "sample_id": "S095",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S096",
+  "wrong": [],
+  "missed": [],
+  "note": "OpenChat-3.5-7B is not GPT-3.5; correctly not matched. Mixtral counted as mistral-open"
+ },
+ {
+  "sample_id": "S097",
+  "wrong": [],
+  "missed": [],
+  "note": "Llama Guard is a Llama-based safeguard model; accepted as llama brand"
+ },
+ {
+  "sample_id": "S098",
+  "wrong": [],
+  "missed": [],
+  "note": "protein language model, not a listed LLM"
+ },
+ {
+  "sample_id": "S099",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

@@ -84,8 +84,11 @@ if __name__ == "__main__":
               f"decisions, agreement {np.mean(np.equal(a_items, b_items)):.1%}, Cohen's kappa = "
               f"{cohen_kappa(a_items, b_items):.2f}")
 
-    # one judgement per paper for the metrics: on shared papers, keep the first annotator
-    one = ann.sort_values("annotator").drop_duplicates("sample_id")
+    # one judgement per paper for the metrics. If the LLM annotator labelled everything, it is the
+    # primary source and the human sheets only serve as the agreement check above.
+    primary = "llm" if "llm" in set(ann.annotator) else ann.annotator.min()
+    one = pd.concat([ann[ann.annotator == primary], ann[ann.annotator != primary]]).drop_duplicates("sample_id")
+    print(f"metrics computed on annotator '{primary}' ({(one.annotator == primary).sum()} papers)")
 
     def boot(df: pd.DataFrame, stat, rounds=2000, seed=0):
         rng = np.random.default_rng(seed)

@@ -24,7 +24,8 @@ from threecrowds.common import PROCESSED, REGISTRY_YAML, ROOT  # noqa: E402
 from threecrowds.registry import ModelRegistry  # noqa: E402
 
 ANNOTATORS = ["kevin", "osborn"]
-N_PER_STRATUM, N_SHARED, SEED = 100, 20, 1007
+N_PER_STRATUM, N_SHARED = 100, 20
+SEED = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 1007
 CORE = {"cs.CL", "cs.LG", "cs.AI"}
 LLM_TERMS = re.compile(r"\bLLMs?\b|language models?", re.IGNORECASE)
 OUT = ROOT / "labels"
@@ -77,7 +78,9 @@ def highlight(reg: ModelRegistry, text: str) -> tuple[str, list[str]]:
     return "".join(pieces), sorted({lab for *_, lab in spans})
 
 
-def write_sheet(df: pd.DataFrame, reg: ModelRegistry, path: Path) -> None:
+def write_sheet(df: pd.DataFrame, reg: ModelRegistry, path: Path, prefill: dict | None = None) -> None:
+    """prefill: sample_id -> (wrong, missed, notes), e.g. answers from the LLM annotator."""
+    prefill = prefill or {}
     wb = Workbook()
     ws = wb.active
     ws.title = "label"
@@ -85,7 +88,8 @@ def write_sheet(df: pd.DataFrame, reg: ModelRegistry, path: Path) -> None:
             "WRONG (detected labels that are wrong)", "MISSED (models mentioned but not detected)", "notes"]
     ws.append(head)
     for r in df.itertuples():
-        ws.append([r.sample_id, f"https://arxiv.org/abs/{r.id}", r.marked, ", ".join(r.detected), "", "", ""])
+        wrong, missed, notes = prefill.get(r.sample_id, ("", "", ""))
+        ws.append([r.sample_id, f"https://arxiv.org/abs/{r.id}", r.marked, ", ".join(r.detected), wrong, missed, notes])
     widths = [10, 30, 110, 22, 28, 28, 20]
     for col, w in zip("ABCDEFG", widths):
         ws.column_dimensions[col].width = w

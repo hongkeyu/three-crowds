@@ -82,7 +82,7 @@ class ModelRegistry:
             "gpt", "chatgpt", "openai", "o1", "o3", "o4", "claude", "gemini", "bard", "palm",
             "gemma", "llama", "deepseek", "qwen", "qwq", "grok", "mistral", "mixtral",
             "ministral", "magistral", "glm", "kimi", "phi-", "command", "cohere", "aya",
-            "minimax", "hunyuan", "nemotron", "muse",
+            "minimax", "hunyuan", "nemotron", "muse", "sonnet", "opus", "haiku", "fable", "r1-distill",
         }
         self._prefilter = re.compile("|".join(map(re.escape, sorted(tokens))), re.IGNORECASE)
 

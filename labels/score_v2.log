@@ -1,0 +1,26 @@
+rows with any input: 63 / 240  (empty rows count as 'all correct, nothing missed')
+inter-annotator: 20 shared papers, 20 (paper, label) decisions, agreement 75.0%, Cohen's kappa = -0.09
+metrics computed on annotator 'llm' (220 papers)
+
+precision (hit stratum, n=110 papers): 97.9%  [95% CI 95.7%, 99.5%]
+recall within hit   stratum (n=110): 92.0%   misses: 16
+recall within nohit stratum (n=110): 0.0%   misses: 8
+recall, weighted by stratum size {'hit': 26981, 'nohit': 78814}: 82.5%  [95% CI 72.6%, 91.8%]
+
+per brand:
+ kind       fn  fp  tp  precision  recall_unweighted
+brand                                              
+openai      8   0  60       1.00               0.88
+llama       5   0  35       1.00               0.88
+qwen        3   0  34       1.00               0.92
+deepseek    0   2  14       0.88               1.00
+gemini      3   1  11       0.92               0.79
+mistral     1   0  11       1.00               0.92
+anthropic   1   1   9       0.90               0.90
+gemma       1   0   7       1.00               0.88
+glm         0   0   1       1.00               1.00
+grok        0   0   1       1.00               1.00
+nemotron    0   0   1       1.00               1.00
+phi         2   0   1       1.00               0.33
+
+20 papers with errors -> labels/errors.csv (use them to fix registry.yaml)

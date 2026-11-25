@@ -1,0 +1,130 @@
+[
+ {
+  "sample_id": "S200",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S201",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S202",
+  "wrong": [
+   "gemini"
+  ],
+  "missed": [
+   "palm-bard"
+  ],
+  "note": "Bard maps to the palm-bard family, not the version-less gemini brand; judgment call. ChatGPT \u2192 openai is fine."
+ },
+ {
+  "sample_id": "S203",
+  "wrong": [
+   "llama-1"
+  ],
+  "missed": [],
+  "note": "'LLaMA 1.5-7B' as a multimodal LLM is almost certainly a typo for LLaVA-1.5-7B; not Llama 1."
+ },
+ {
+  "sample_id": "S204",
+  "wrong": [],
+  "missed": [],
+  "note": "Version-less 'Qwen' refers back to Qwen3; brand label acceptable."
+ },
+ {
+  "sample_id": "S205",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S206",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S207",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S208",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S209",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S210",
+  "wrong": [],
+  "missed": [
+   "openai"
+  ],
+  "note": "Version-less 'GPT' listed as a baseline was not detected."
+ },
+ {
+  "sample_id": "S211",
+  "wrong": [],
+  "missed": [],
+  "note": "DeepSeek Coder 6.7B is arguably deepseek-v1v2, but no explicit version is given; brand label accepted."
+ },
+ {
+  "sample_id": "S212",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S213",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S214",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S215",
+  "wrong": [],
+  "missed": [],
+  "note": "Phi-3.5 counted under phi-3."
+ },
+ {
+  "sample_id": "S216",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S217",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S218",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S219",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

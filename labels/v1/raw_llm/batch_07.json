@@ -1,0 +1,124 @@
+[
+ {
+  "sample_id": "S140",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S141",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S142",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S143",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-4o-mini belongs to gpt-4o family"
+ },
+ {
+  "sample_id": "S144",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-3 mentioned twice but has no family in the label list (openai starts at gpt-3.5); not counted as missed. Count as openai brand if GPT-3 should be in scope."
+ },
+ {
+  "sample_id": "S145",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S146",
+  "wrong": [],
+  "missed": [
+   "openai"
+  ],
+  "note": "'GPT-like model' is a version-less generic mention, counted as openai brand by analogy with the 'Llama-style' rule; borderline"
+ },
+ {
+  "sample_id": "S147",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S148",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S149",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S150",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S151",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S152",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S153",
+  "wrong": [],
+  "missed": [],
+  "note": "Claude Sonnet 4.5 mapped to claude-4, accepted as the 4.x family"
+ },
+ {
+  "sample_id": "S154",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S155",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S156",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S157",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S158",
+  "wrong": [],
+  "missed": [],
+  "note": "Moshi is not a listed brand"
+ },
+ {
+  "sample_id": "S159",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

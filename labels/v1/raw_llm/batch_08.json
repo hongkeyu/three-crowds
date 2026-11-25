@@ -1,0 +1,132 @@
+[
+ {
+  "sample_id": "S160",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S161",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S162",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S163",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-5.2 counted as gpt-5 family"
+ },
+ {
+  "sample_id": "S164",
+  "wrong": [
+   "deepseek"
+  ],
+  "missed": [
+   "deepseek-v3"
+  ],
+  "note": "'DeepSeek 3.2' has an identifiable version (V3.2), so family label deepseek-v3 applies rather than the brand label"
+ },
+ {
+  "sample_id": "S165",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S166",
+  "wrong": [],
+  "missed": [
+   "deepseek-r1"
+  ],
+  "note": "'R1-Distill 8B' is DeepSeek-R1-Distill, named without the DeepSeek prefix"
+ },
+ {
+  "sample_id": "S167",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S168",
+  "wrong": [],
+  "missed": [],
+  "note": "h2oGPT is not a listed model"
+ },
+ {
+  "sample_id": "S169",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S170",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S171",
+  "wrong": [
+   "deepseek"
+  ],
+  "missed": [],
+  "note": "Borderline: 'reasoning models from OpenAI and DeepSeek' names DeepSeek as a company, not a model; treated like the OpenAI-company rule"
+ },
+ {
+  "sample_id": "S172",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S173",
+  "wrong": [],
+  "missed": [
+   "openai"
+  ],
+  "note": "'OpenAI's GPT' is a version-less GPT model mention"
+ },
+ {
+  "sample_id": "S174",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S175",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S176",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S177",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S178",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S179",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

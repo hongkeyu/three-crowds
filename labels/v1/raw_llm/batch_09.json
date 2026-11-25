@@ -1,0 +1,126 @@
+[
+ {
+  "sample_id": "S180",
+  "wrong": [],
+  "missed": [],
+  "note": "Qwen-7B is first-generation Qwen"
+ },
+ {
+  "sample_id": "S181",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S182",
+  "wrong": [],
+  "missed": [],
+  "note": "generic 'LLM reranker', no named model"
+ },
+ {
+  "sample_id": "S183",
+  "wrong": [],
+  "missed": [],
+  "note": "named in passing as future targets, still counts"
+ },
+ {
+  "sample_id": "S184",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S185",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S186",
+  "wrong": [],
+  "missed": [],
+  "note": "LLaMaS is the proposed system's name, not the Llama model; ChatGPT version-less \u2192 openai is correct"
+ },
+ {
+  "sample_id": "S187",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S188",
+  "wrong": [],
+  "missed": [],
+  "note": "DeepSeek has no version in the text, so the brand label is correct"
+ },
+ {
+  "sample_id": "S189",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S190",
+  "wrong": [
+   "deepseek"
+  ],
+  "missed": [
+   "deepseek-r1"
+  ],
+  "note": "'DeepSeek's R1' identifies the version, so it should be deepseek-r1 rather than the brand; GPT-2 is not in the label list and is ignored"
+ },
+ {
+  "sample_id": "S191",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-4o mini \u2192 gpt-4o family"
+ },
+ {
+  "sample_id": "S192",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S193",
+  "wrong": [],
+  "missed": [],
+  "note": "version-less DeepSeek backbone, brand label is correct"
+ },
+ {
+  "sample_id": "S194",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S195",
+  "wrong": [],
+  "missed": [],
+  "note": "OLMo is not in the label list"
+ },
+ {
+  "sample_id": "S196",
+  "wrong": [],
+  "missed": [],
+  "note": "Mental-Alpaca and MentalLlama treated as separate fine-tuned models, not counted"
+ },
+ {
+  "sample_id": "S197",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S198",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S199",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

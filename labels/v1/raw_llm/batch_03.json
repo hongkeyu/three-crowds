@@ -1,0 +1,125 @@
+[
+ {
+  "sample_id": "S060",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S061",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S062",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-4o-mini falls under gpt-4o"
+ },
+ {
+  "sample_id": "S063",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S064",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S065",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S066",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S067",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S068",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S069",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S070",
+  "wrong": [],
+  "missed": [],
+  "note": "LLaDA and Dream are not listed families"
+ },
+ {
+  "sample_id": "S071",
+  "wrong": [],
+  "missed": [],
+  "note": "Qwen 8B has no identifiable version, so the brand label is correct"
+ },
+ {
+  "sample_id": "S072",
+  "wrong": [],
+  "missed": [
+   "openai",
+   "deepseek-r1"
+  ],
+  "note": "Version-less 'GPT' family mention missed; 'Deepseek-R1' only tagged as brand, though the brand label is valid for 'Deepseek models'"
+ },
+ {
+  "sample_id": "S073",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S074",
+  "wrong": [],
+  "missed": [],
+  "note": "Qwen3-Embedding variants counted as qwen3"
+ },
+ {
+  "sample_id": "S075",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S076",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S077",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S078",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S079",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

@@ -26,15 +26,15 @@ brands:
     #   ChatGPT Health, OpenAI Operator, Q*, 'Products and applications of OpenAI'   TODO(review)
     arxiv: ['\bChatGPT\b', '\bGPT-?(?:3\.5|4|5)\b']   # bare "OpenAI" dropped: it names the company (e.g. lists of labs), not a model
     families:
-      gpt-3.5:     {arena_regex: '^gpt-3\.5',                      arxiv: ['\bGPT-?3\.5(?:[- ]?[Tt]urbo)?\b']}
-      gpt-4:       {arena_regex: '^gpt-4-(0314|0613)',             arxiv: ['\bGPT-?4\b(?!\.\d|[- ]?[Tt]urbo)']}
-      gpt-4-turbo: {arena_regex: '^gpt-4-(turbo|0125|1106)',       arxiv: ['\bGPT-?4[- ]?[Tt]urbo\b']}
-      gpt-4o:      {arena_regex: '^(gpt-4o|chatgpt-4o)',           arxiv: ['\bGPT-?4o\b', '\bChatGPT-?4o\b']}
-      gpt-4.1:     {arena_regex: '^gpt-4\.1',                      arxiv: ['\bGPT-?4\.1\b']}
-      gpt-4.5:     {arena_regex: '^gpt-4\.5',                      arxiv: ['\bGPT-?4\.5\b']}
+      gpt-3.5:     {arena_regex: '^gpt-3\.5',                      arxiv: ['\bGPT[- ]?3\.5(?:[- ]?[Tt]urbo)?\b', '\bChatGPT[- ]?3\.5\b']}
+      gpt-4:       {arena_regex: '^gpt-4-(0314|0613)',             arxiv: ['\bGPT[- ]?4\b(?!\.[1-9]|[- ]?[Tt]urbo)', '\bChatGPT[- ]?4(?:\.0)?\b']}
+      gpt-4-turbo: {arena_regex: '^gpt-4-(turbo|0125|1106)',       arxiv: ['\bGPT[- ]?4[- ]?[Tt]urbo\b']}
+      gpt-4o:      {arena_regex: '^(gpt-4o|chatgpt-4o)',           arxiv: ['\bGPT[- ]?4o\b', '\bChatGPT[- ]?4o\b']}
+      gpt-4.1:     {arena_regex: '^gpt-4\.1',                      arxiv: ['\bGPT[- ]?4\.1\b']}
+      gpt-4.5:     {arena_regex: '^gpt-4\.5',                      arxiv: ['\bGPT[- ]?4\.5\b']}
       o-series:    {arena_regex: '^o[134](-|$)',                   arxiv: ['\bo[134](?:-mini|-preview|-pro)?\b(?!\()']}  # TODO(review): lowercase "o1" — check KWIC precision
-      gpt-5:       {arena_regex: '^gpt-5',                         arxiv: ['\bGPT-?5(?:\.\d)?\b']}
-      gpt-6:       {arena_regex: '^gpt-6',                         arxiv: ['\bGPT-?6(?:\.\d)?\b']}
+      gpt-5:       {arena_regex: '^gpt-5',                         arxiv: ['\bGPT[- ]?5(?:\.\d)?\b']}
+      gpt-6:       {arena_regex: '^gpt-6',                         arxiv: ['\bGPT[- ]?6(?:\.\d)?\b']}
       gpt-oss:     {arena_regex: '^gpt-oss',                       arxiv: ['(?i)\bgpt-oss\b']}
 
   anthropic:
@@ -45,10 +45,10 @@ brands:
     arxiv_exclude: ['Claude Shannon', 'Claude E\. Shannon', 'Monet', 'L[ée]vi-Strauss', 'Debussy', 'Bernard']
     families:
       claude-3:   {arena_regex: '^claude-3-(opus|sonnet|haiku)',      arxiv: ['\bClaude[- ]?3\b(?![.-][57])']}
-      claude-3.5: {arena_regex: '^claude-3[.-]5-',                    arxiv: ['\bClaude[- ]?3[.-]5\b']}
-      claude-3.7: {arena_regex: '^claude-3[.-]7-',                    arxiv: ['\bClaude[- ]?3[.-]7\b']}
-      claude-4:   {arena_regex: '^claude-(opus|sonnet|haiku)-4',      arxiv: ['\bClaude[- ](?:(?:Opus|Sonnet|Haiku)[- ])?4(?:[.-]\d)?\b']}
-      claude-5:   {arena_regex: '^claude-(opus|sonnet|haiku|fable)-5', arxiv: ['\bClaude[- ](?:(?:Opus|Sonnet|Haiku|Fable)[- ])?5(?:[.-]\d)?\b']}
+      claude-3.5: {arena_regex: '^claude-3[.-]5-',                    arxiv: ['\bClaude[- ]?3[.-]5\b', '\bSonnet[- ]3\.5\b', '\b(?:Claude[- ])?3\.5[- ](?:Sonnet|Haiku)\b']}
+      claude-3.7: {arena_regex: '^claude-3[.-]7-',                    arxiv: ['\bClaude[- ]?3[.-]7\b', '\bSonnet[- ]3\.7\b']}
+      claude-4:   {arena_regex: '^claude-(opus|sonnet|haiku)-4',      arxiv: ['\bClaude[- ](?:(?:Opus|Sonnet|Haiku)[- ])?4(?:[.-]\d)?\b', '\b(?:Opus|Sonnet|Haiku)[- ]4(?:\.\d)?\b']}
+      claude-5:   {arena_regex: '^claude-(opus|sonnet|haiku|fable)-5', arxiv: ['\bClaude[- ](?:(?:Opus|Sonnet|Haiku|Fable)[- ])?5(?:[.-]\d)?\b', '\b(?:Opus|Sonnet|Haiku|Fable)[- ]5(?:\.\d)?\b']}
 
   gemini:
     arena_org: google
@@ -60,10 +60,10 @@ brands:
     families:
       palm-bard:  {arena_regex: '^palm',                         arxiv: ['\bPaLM[- ]?2\b']}
       gemini-1:   {arena_regex: '^gemini-(pro|advanced)',        arxiv: ['\bGemini[- ](?:1\.0|Pro|Ultra|Nano)\b']}   # TODO(review): "Gemini Pro" also exists for 1.5/2.5 — order matters, match versioned first
-      gemini-1.5: {arena_regex: '^gemini-1\.5',                  arxiv: ['\bGemini[- ]1\.5\b']}
-      gemini-2:   {arena_regex: '^gemini-2\.0',                  arxiv: ['\bGemini[- ]2(?:\.0)?\b(?!\.5)']}
-      gemini-2.5: {arena_regex: '^gemini-2\.5',                  arxiv: ['\bGemini[- ]2\.5\b']}
-      gemini-3:   {arena_regex: '^gemini-3',                     arxiv: ['\bGemini[- ]3(?:\.\d)?\b']}
+      gemini-1.5: {arena_regex: '^gemini-1\.5',                  arxiv: ['\bGemini[- ~]1\.5\b']}
+      gemini-2:   {arena_regex: '^gemini-2\.0',                  arxiv: ['\bGemini[- ~]2(?:\.0)?\b(?!\.5)']}
+      gemini-2.5: {arena_regex: '^gemini-2\.5',                  arxiv: ['\bGemini[- ~]2\.5\b']}
+      gemini-3:   {arena_regex: '^gemini-3',                     arxiv: ['\bGemini[- ~]3(?:\.\d)?\b']}
       gemini-4:   {arena_regex: '^gemini-4',                     arxiv: ['\bGemini[- ]4(?:\.\d)?\b']}
 
   gemma:        # separate brand: open-weight, different audience from Gemini
@@ -94,17 +94,17 @@ brands:
     wiki: [DeepSeek, Deepseek, 'DeepSeek (chatbot)', DeepSeek-R1]   # article only exists from 2024-11 → treat earlier months as 0, not missing
     arxiv: ['(?i)\bdeepseek\b']
     families:
-      deepseek-v1v2: {arena_regex: '^deepseek-(llm|coder-v2|v2)', arxiv: ['\bDeepSeek[- ](?:LLM|Coder(?:[- ]V2)?|V2(?:\.5)?)\b']}
-      deepseek-v3:   {arena_regex: '^deepseek-v3',                arxiv: ['\bDeepSeek[- ]?V3(?:\.\d)?\b']}
-      deepseek-r1:   {arena_regex: '^deepseek-r1',                arxiv: ['\bDeepSeek[- ]?R1\b']}
-      deepseek-v4:   {arena_regex: '^deepseek-v4',                arxiv: ['\bDeepSeek[- ]?V4(?:\.\d)?\b']}
+      deepseek-v1v2: {arena_regex: '^deepseek-(llm|coder-v2|v2)', arxiv: ['(?i)\bDeepSeek[- ](?:LLM|Coder(?:[- ]V2)?|V2(?:\.5)?)\b']}
+      deepseek-v3:   {arena_regex: '^deepseek-v3',                arxiv: ['(?i)\bDeepSeek[- ]?V?3(?:\.\d)?\b']}
+      deepseek-r1:   {arena_regex: '^deepseek-r1',                arxiv: ['(?i)\bDeepSeek(?:\x27s)?[- ]?R1\b', '\bR1-Distill']}
+      deepseek-v4:   {arena_regex: '^deepseek-v4',                arxiv: ['(?i)\bDeepSeek[- ]?V4(?:\.\d)?\b']}
 
   qwen:
     arena_org: alibaba
     wiki: [Qwen]
     arxiv: ['\bQwen\b', '\bQwQ\b']
     families:
-      qwen-1:    {arena_regex: '^qwen-14b',                arxiv: ['\bQwen[- ](?:7B|14B|72B)\b']}
+      qwen-1:    {arena_regex: '^qwen-14b',                arxiv: ['\bQwen[- ](?:7B|14B|72B)(?:[- ]Chat)?\b(?![- ]Instruct)']}
       qwen1.5:   {arena_regex: '^qwen1\.5',                arxiv: ['\bQwen[- ]?1\.5\b']}
       qwen2:     {arena_regex: '^qwen2-',                  arxiv: ['\bQwen[- ]?2\b(?!\.)']}
       qwen2.5:   {arena_regex: '^(qwen2\.5|qwen-max|qwen-plus)', arxiv: ['\bQwen[- ]?2\.5\b']}
@@ -127,7 +127,7 @@ brands:
     arxiv: ['\bMistral\b', '\bMixtral\b']
     arxiv_exclude: ['mistral wind', 'Rh[oô]ne']
     families:
-      mistral-open: {arena_regex: '^(mistral-7b|mixtral|ministral)', arxiv: ['\bMistral[- ]7B\b', '\bMixtral\b', '\bMinistral\b']}
+      mistral-open: {arena_regex: '^(mistral-7b|mixtral|ministral)', arxiv: ['\bMistral[- ]7B\b', '\bMixtral\b', '\bMinistral\b', '\bMistral[- ]NeMo\b']}
       mistral-large: {arena_regex: '^mistral-large',                arxiv: ['\bMistral[- ]Large\b']}
       mistral-medium: {arena_regex: '^(mistral-medium|magistral)',  arxiv: ['\bMistral[- ]Medium\b', '\bMagistral\b']}
       mistral-small: {arena_regex: '^mistral-small',                arxiv: ['\bMistral[- ]Small\b']}

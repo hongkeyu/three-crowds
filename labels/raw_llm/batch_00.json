@@ -1,0 +1,128 @@
+[
+ {
+  "sample_id": "S000",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S001",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S002",
+  "wrong": [
+   "deepseek"
+  ],
+  "missed": [],
+  "note": "The bare 'DeepSeek' refers to the company ('open-sourced by DeepSeek'), not a model; deepseek-r1 is correct."
+ },
+ {
+  "sample_id": "S003",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S004",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S005",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S006",
+  "wrong": [],
+  "missed": [
+   "llama-3.x",
+   "mistral-large",
+   "phi-4"
+  ],
+  "note": "LLAMA 3.3 70B / LLAMA 3.1 405B, MISTRAL Large and Microsoft Phi 4 were not detected."
+ },
+ {
+  "sample_id": "S007",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S008",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S009",
+  "wrong": [],
+  "missed": [],
+  "note": "MedGemma is mentioned; treated as a separate derivative model and not counted as a missed gemma, though this is a judgement call."
+ },
+ {
+  "sample_id": "S010",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S011",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S012",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S013",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S014",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S015",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S016",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S017",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S018",
+  "wrong": [],
+  "missed": [],
+  "note": "'DeepSeek 175B' is a version-less model mention, so the brand label is correct."
+ },
+ {
+  "sample_id": "S019",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

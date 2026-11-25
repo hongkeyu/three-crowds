@@ -1,0 +1,20 @@
+sample_id,id,annotator,wrong,missed,notes
+S009,2408.16749,llm,set(),"{'gpt-3.5', 'gpt-4'}",'GPT 3.5' and 'GPT 4' written with a space were not detected
+S036,2610.37459,llm,set(),"{'gpt-5', 'claude-4'}","GPT 5.4 Mini and GPT 5.5 (space instead of hyphen) undetected; Opus 4.7 and Sonnet 4.6 identify claude-4. The 'Claude Code' brand match is a product mention, not counted as wrong, but the family label is the more precise one"
+S039,2610.33025,llm,set(),{'gemma'},DiffusionGemma-26B is a version-less Gemma mention that went undetected (borderline: a derived diffusion variant)
+S043,2608.17776,llm,{'gemini'},{'gemini-2.5'},"Text says Gemini~2.5 Flash / Flash Lite; version is identifiable, so the label should be gemini-2.5, not the brand (the tilde likely broke the regex)"
+S072,2506.14086,llm,set(),"{'deepseek-r1', 'openai'}","Version-less 'GPT' family mention missed; 'Deepseek-R1' only tagged as brand, though the brand label is valid for 'Deepseek models'"
+S096,2502.15691,llm,set(),"{'claude-3.5', 'gpt-4'}","Versions are identifiable: 'Claude AI (Sonnet 3.5)' is claude-3.5, and 'ChatGPT4.0' / 'ChatGPT-4.0' is gpt-4. The brand labels are under-specified rather than the wrong brand, so not marked wrong"
+S105,2410.05318,llm,{'qwen-1'},{'qwen'},"Qwen-72B-Instruct has no explicit version; the -Instruct suffix points to Qwen2+ (Qwen1 used -Chat), so qwen-1 is unsupported and the brand label applies"
+S113,2503.01539,llm,{'deepseek'},"{'deepseek-v3', 'deepseek-v1v2'}",DeepSeek-v2.5 and DeepSeek-v3 have identifiable versions; the brand label is too coarse
+S126,2506.06808,llm,{'mistral'},{'mistral-open'},"Mistral NeMo is an identifiable open-weight model, so family mistral-open rather than brand label; judgment call"
+S133,2507.07117,llm,set(),{'openai'},Version-less 'GPT' listed as a model family alongside DeepSeek and Llama; ambiguous but counted as openai brand
+S146,2501.02407,llm,set(),{'openai'},"'GPT-like model' is a version-less generic mention, counted as openai brand by analogy with the 'Llama-style' rule; borderline"
+S164,2601.1377,llm,{'deepseek'},{'deepseek-v3'},"'DeepSeek 3.2' has an identifiable version (V3.2), so family label deepseek-v3 applies rather than the brand label"
+S166,2602.03806,llm,set(),{'deepseek-r1'},"'R1-Distill 8B' is DeepSeek-R1-Distill, named without the DeepSeek prefix"
+S171,2502.12197,llm,{'deepseek'},set(),"Borderline: 'reasoning models from OpenAI and DeepSeek' names DeepSeek as a company, not a model; treated like the OpenAI-company rule"
+S173,2504.14508,llm,set(),{'openai'},'OpenAI's GPT' is a version-less GPT model mention
+S190,2503.07604,llm,{'deepseek'},{'deepseek-r1'},"'DeepSeek's R1' identifies the version, so it should be deepseek-r1 rather than the brand; GPT-2 is not in the label list and is ignored"
+S202,2406.15173,llm,{'gemini'},{'palm-bard'},"Bard maps to the palm-bard family, not the version-less gemini brand; judgment call. ChatGPT → openai is fine."
+S203,2609.17987,llm,{'llama-1'},set(),'LLaMA 1.5-7B' as a multimodal LLM is almost certainly a typo for LLaVA-1.5-7B; not Llama 1.
+S210,2512.24571,llm,set(),{'openai'},Version-less 'GPT' listed as a baseline was not detected.

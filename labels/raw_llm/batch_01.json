@@ -1,0 +1,131 @@
+[
+ {
+  "sample_id": "S020",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S021",
+  "wrong": [],
+  "missed": [
+   "openai"
+  ],
+  "note": "version-less 'GPT' listed alongside Llama and Claude was not detected"
+ },
+ {
+  "sample_id": "S022",
+  "wrong": [],
+  "missed": [
+   "openai"
+  ],
+  "note": "'Most studies utilized GPT' is a version-less mention"
+ },
+ {
+  "sample_id": "S023",
+  "wrong": [],
+  "missed": [],
+  "note": "Claude Haiku 4.5 as claude-4 is correct; 'Eloundou GPT-gamma' is an AI exposure index, not a model"
+ },
+ {
+  "sample_id": "S024",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S025",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S026",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S027",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S028",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S029",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S030",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S031",
+  "wrong": [],
+  "missed": [],
+  "note": "'ChatGPT-like systems' counts as the openai brand; ProtChatGPT itself is not an OpenAI model"
+ },
+ {
+  "sample_id": "S032",
+  "wrong": [],
+  "missed": [],
+  "note": "Whisper is not in the label list"
+ },
+ {
+  "sample_id": "S033",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S034",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S035",
+  "wrong": [],
+  "missed": [
+   "llama-2",
+   "llama-3"
+  ],
+  "note": "'LLaMa-2-13B' and 'LLaMa-3-70B' were not detected, probably because of the 'LLaMa' casing"
+ },
+ {
+  "sample_id": "S036",
+  "wrong": [],
+  "missed": [],
+  "note": "'ChatGPT-3' is not a real version and does not map cleanly to a family, so the brand label is acceptable"
+ },
+ {
+  "sample_id": "S037",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S038",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S039",
+  "wrong": [],
+  "missed": [
+   "openai"
+  ],
+  "note": "borderline: 'time-to-GPT-2' names GPT-2 as a benchmark reference; gpt-2 has no family label, so brand label used"
+ }
+]

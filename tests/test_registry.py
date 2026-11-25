@@ -64,6 +64,17 @@ def test_family_of_arena(reg, name, org, family):
     ("Gemini 1.5 Pro long context", {"gemini-1.5"}),
     ("Gemma-2-9B", {"gemma-2"}),
     ("Grok-4 and Kimi-K2", {"grok-4", "kimi-k2"}),
+    # regressions found by the labelling round (v1 misses)
+    ("baselines GPT 3.5 and GPT 4", {"gpt-3.5", "gpt-4"}),
+    ("we use GPT 5.4 Mini", {"gpt-5"}),
+    ("using ChatGPT-4.0", {"gpt-4"}),
+    ("Gemini~2.5 Flash", {"gemini-2.5"}),
+    ("DeepSeek-v2.5 and DeepSeek-v3", {"deepseek-v1v2", "deepseek-v3"}),
+    ("DeepSeek 3.2 and DeepSeek's R1", {"deepseek-v3", "deepseek-r1"}),
+    ("an R1-Distill 8B model", {"deepseek-r1"}),
+    ("Claude AI (Sonnet 3.5) and Opus 4.7", {"claude-3.5", "claude-4"}),
+    ("Mistral NeMo 12B", {"mistral-open"}),
+    ("Qwen-72B-Instruct", set()),
 ])
 def test_family_mentions(reg, text, families):
     assert reg.find_mentions(text).families == families

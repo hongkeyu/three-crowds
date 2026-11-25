@@ -1,1 +1,21 @@
 sample_id,id,annotator,wrong,missed,notes
+S002,2505.00551,llm,{'deepseek'},set(),"The bare 'DeepSeek' refers to the company ('open-sourced by DeepSeek'), not a model; deepseek-r1 is correct."
+S006,2506.21031,llm,set(),"{'llama-3.x', 'mistral-large', 'phi-4'}","LLAMA 3.3 70B / LLAMA 3.1 405B, MISTRAL Large and Microsoft Phi 4 were not detected."
+S021,2310.03684,llm,set(),{'openai'},version-less 'GPT' listed alongside Llama and Claude was not detected
+S022,2409.12973,llm,set(),{'openai'},'Most studies utilized GPT' is a version-less mention
+S035,2606.00125,llm,set(),"{'llama-2', 'llama-3'}","'LLaMa-2-13B' and 'LLaMa-3-70B' were not detected, probably because of the 'LLaMa' casing"
+S039,2609.25482,llm,set(),{'openai'},"borderline: 'time-to-GPT-2' names GPT-2 as a benchmark reference; gpt-2 has no family label, so brand label used"
+S046,2607.13013,llm,set(),{'gemma'},DiffusionGemma is a Gemma-brand model with no identifiable version; Whisper not in list
+S048,2403.07872,llm,set(),{'llama-2'},'LLaMA-1/-2' also names LLaMA-2; Gemini-Pro as gemini-1 is consistent with the paper's era
+S094,2509.15561,llm,set(),"{'qwen2.5', 'phi-4'}",phi4:reasoning14B and qwen2.5-coder:32B (ollama-style tags) not detected
+S112,2305.11854,llm,set(),{'palm-bard'},"PaLM-540B mentioned as WebShop SoTA baseline, not detected"
+S120,2509.0554,llm,{'deepseek'},set(),"'(Deepseek)' in parentheses is the company, parallel to (Anthropic)/(Alibaba), not a model mention"
+S124,2512.17419,llm,set(),"{'gpt-4o', 'claude-4', 'gpt-5', 'gemini-2.5'}","lowercase API-style names missed: claude-sonnet-4.5, gpt-5-2025-08-07, gemini/gemini-2.5-pro, gpt-4o"
+S130,2606.01451,llm,set(),"{'gemini-2.5', 'gpt-4o'}","lowercase 'gpt-4o\,/\,gemini-2.5-pro' judge with LaTeX spacing missed"
+S135,2603.09884,llm,set(),{'openai'},version-less 'GPT' as a model ('reducing that of GPT') missed
+S138,2610.29318,llm,set(),{'openai'},'six GPT models' is a version-less OpenAI GPT mention
+S142,2604.17988,llm,set(),{'qwen2'},qwen2-1.5B-medical_qa-Finetune (biomedical fine-tune of Qwen2) not detected
+S163,2608.16798,llm,{'anthropic'},set(),"Claude Code is the agent harness here, not the LLM; the model trained is Qwen3. Judgement call."
+S166,2604.16514,llm,{'gemini'},set(),"Bard match is the paper's own BARD-VL framework in a GitHub URL, not Google Bard"
+S178,2512.20084,llm,set(),{'qwen'},"Qwen written as \textbf{Q}wen, LaTeX markup broke the regex; no version given"
+S217,2603.06066,llm,set(),{'llama-3.x'},"'LLama3.3 70b' not detected (odd casing, no space)"

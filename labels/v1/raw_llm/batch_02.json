@@ -1,0 +1,126 @@
+[
+ {
+  "sample_id": "S040",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S041",
+  "wrong": [],
+  "missed": [],
+  "note": "LLaVA-Video and MiniCPM are not listed brands"
+ },
+ {
+  "sample_id": "S042",
+  "wrong": [],
+  "missed": [],
+  "note": "Qwen3-VL counted as qwen3; Molmo2 not listed"
+ },
+ {
+  "sample_id": "S043",
+  "wrong": [
+   "gemini"
+  ],
+  "missed": [
+   "gemini-2.5"
+  ],
+  "note": "Text says Gemini~2.5 Flash / Flash Lite; version is identifiable, so the label should be gemini-2.5, not the brand (the tilde likely broke the regex)"
+ },
+ {
+  "sample_id": "S044",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S045",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S046",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S047",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S048",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S049",
+  "wrong": [],
+  "missed": [],
+  "note": "Falcon not listed"
+ },
+ {
+  "sample_id": "S050",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S051",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S052",
+  "wrong": [],
+  "missed": [],
+  "note": "Claude Code is an agent product rather than a model; accepted as a version-less Claude brand mention, borderline"
+ },
+ {
+  "sample_id": "S053",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-Neo, GPT-J, Falcon not listed"
+ },
+ {
+  "sample_id": "S054",
+  "wrong": [],
+  "missed": [],
+  "note": "Llama-Guard-3-1B: the 3 is the Guard version, not the Llama version, so the brand label is acceptable; GPT-2 not listed"
+ },
+ {
+  "sample_id": "S055",
+  "wrong": [],
+  "missed": [],
+  "note": "Qwen series is a version-less brand mention"
+ },
+ {
+  "sample_id": "S056",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S057",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S058",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S059",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

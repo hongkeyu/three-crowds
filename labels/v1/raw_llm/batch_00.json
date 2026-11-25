@@ -1,0 +1,125 @@
+[
+ {
+  "sample_id": "S000",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S001",
+  "wrong": [],
+  "missed": [],
+  "note": "NanoGPT is not in the label list"
+ },
+ {
+  "sample_id": "S002",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S003",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S004",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S005",
+  "wrong": [],
+  "missed": [],
+  "note": "AnalyticsGPT is a system name, not an OpenAI model"
+ },
+ {
+  "sample_id": "S006",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S007",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S008",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S009",
+  "wrong": [],
+  "missed": [
+   "gpt-3.5",
+   "gpt-4"
+  ],
+  "note": "'GPT 3.5' and 'GPT 4' written with a space were not detected"
+ },
+ {
+  "sample_id": "S010",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S011",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S012",
+  "wrong": [],
+  "missed": [],
+  "note": "Borderline: 'Claude Code' is a product/ACR pipeline rather than a model, but it is Claude-based, so the version-less brand label is accepted"
+ },
+ {
+  "sample_id": "S013",
+  "wrong": [],
+  "missed": [],
+  "note": "Phi-3.5 falls under the phi-3 family"
+ },
+ {
+  "sample_id": "S014",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S015",
+  "wrong": [],
+  "missed": [],
+  "note": "Claude Haiku 4.5 falls under claude-4; the later bare 'Haiku 4.5' is the same model"
+ },
+ {
+  "sample_id": "S016",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT2-medium is not in the label list"
+ },
+ {
+  "sample_id": "S017",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S018",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S019",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-5.1 falls under gpt-5"
+ }
+]

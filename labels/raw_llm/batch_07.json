@@ -1,0 +1,124 @@
+[
+ {
+  "sample_id": "S140",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S141",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S142",
+  "wrong": [],
+  "missed": [
+   "qwen2"
+  ],
+  "note": "qwen2-1.5B-medical_qa-Finetune (biomedical fine-tune of Qwen2) not detected"
+ },
+ {
+  "sample_id": "S143",
+  "wrong": [],
+  "missed": [],
+  "note": "Claude Haiku has no identifiable version, so brand label is fine"
+ },
+ {
+  "sample_id": "S144",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S145",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S146",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S147",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S148",
+  "wrong": [],
+  "missed": [],
+  "note": "Gemini Deep Think has no identifiable version"
+ },
+ {
+  "sample_id": "S149",
+  "wrong": [],
+  "missed": [],
+  "note": "'custom GPT' is generic; GPT-4-based MyGPT correctly detected"
+ },
+ {
+  "sample_id": "S150",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S151",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S152",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S153",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S154",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S155",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S156",
+  "wrong": [],
+  "missed": [],
+  "note": "Jev is not a listed brand"
+ },
+ {
+  "sample_id": "S157",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S158",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S159",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

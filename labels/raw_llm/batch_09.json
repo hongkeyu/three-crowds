@@ -1,0 +1,122 @@
+[
+ {
+  "sample_id": "S180",
+  "wrong": [],
+  "missed": [],
+  "note": "JAMMIN-GPT in the title is the system name, not a model."
+ },
+ {
+  "sample_id": "S181",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT3 is mentioned in passing but has no family label in the list, so not counted as missed."
+ },
+ {
+  "sample_id": "S182",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S183",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S184",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S185",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S186",
+  "wrong": [],
+  "missed": [],
+  "note": "Mistral-Plus is the authors' derived model; base Mistral is correctly the brand label."
+ },
+ {
+  "sample_id": "S187",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S188",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S189",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S190",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S191",
+  "wrong": [],
+  "missed": [],
+  "note": "Gemini-Pro as gemini-1 and CodeLlama as llama-2 are both plausible for this paper's era."
+ },
+ {
+  "sample_id": "S192",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S193",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S194",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S195",
+  "wrong": [],
+  "missed": [],
+  "note": "Llama 405B implies Llama 3.1 (llama-3.x), but no version is stated in the text, so the brand label is accepted."
+ },
+ {
+  "sample_id": "S196",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S197",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S198",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S199",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

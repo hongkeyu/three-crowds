@@ -1,0 +1,122 @@
+[
+ {
+  "sample_id": "S060",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S061",
+  "wrong": [],
+  "missed": [],
+  "note": "no models named"
+ },
+ {
+  "sample_id": "S062",
+  "wrong": [],
+  "missed": [],
+  "note": "ChatGPT embeddings, version-less brand mention"
+ },
+ {
+  "sample_id": "S063",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S064",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S065",
+  "wrong": [],
+  "missed": [],
+  "note": "agents not named"
+ },
+ {
+  "sample_id": "S066",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S067",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S068",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S069",
+  "wrong": [],
+  "missed": [],
+  "note": "CLIP, GIT, All-in-one not in list"
+ },
+ {
+  "sample_id": "S070",
+  "wrong": [],
+  "missed": [],
+  "note": "WizardMath, MAmmoTH not in list"
+ },
+ {
+  "sample_id": "S071",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S072",
+  "wrong": [],
+  "missed": [],
+  "note": "bare 'GPT' treated as covered by the gpt-4 detection"
+ },
+ {
+  "sample_id": "S073",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S074",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S075",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S076",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S077",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S078",
+  "wrong": [],
+  "missed": [],
+  "note": "Qwen3.8 falls in qwen3.5+"
+ },
+ {
+  "sample_id": "S079",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

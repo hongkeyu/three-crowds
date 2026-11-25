@@ -1,0 +1,127 @@
+[
+ {
+  "sample_id": "S020",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S021",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S022",
+  "wrong": [],
+  "missed": [],
+  "note": "eight LLMs benchmarked but none named"
+ },
+ {
+  "sample_id": "S023",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S024",
+  "wrong": [],
+  "missed": [],
+  "note": "Mistral is version-less, brand label correct"
+ },
+ {
+  "sample_id": "S025",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S026",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S027",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S028",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S029",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S030",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S031",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-4o-mini maps to gpt-4o"
+ },
+ {
+  "sample_id": "S032",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S033",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S034",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S035",
+  "wrong": [],
+  "missed": [],
+  "note": "version-less LLaMA, brand label correct"
+ },
+ {
+  "sample_id": "S036",
+  "wrong": [],
+  "missed": [
+   "gpt-5",
+   "claude-4"
+  ],
+  "note": "GPT 5.4 Mini and GPT 5.5 (space instead of hyphen) undetected; Opus 4.7 and Sonnet 4.6 identify claude-4. The 'Claude Code' brand match is a product mention, not counted as wrong, but the family label is the more precise one"
+ },
+ {
+  "sample_id": "S037",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S038",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S039",
+  "wrong": [],
+  "missed": [
+   "gemma"
+  ],
+  "note": "DiffusionGemma-26B is a version-less Gemma mention that went undetected (borderline: a derived diffusion variant)"
+ }
+]

@@ -69,9 +69,93 @@ def fig_traffic():
     fig.savefig(FIGURES / "arena_traffic.png")
 
 
+def fig_q2_shares():
+    s = pd.read_parquet(PROCESSED / "q2_monthly_shares.parquet")
+    s = s[s.index >= pd.Period("2024-01", "M")]          # 2023: too few families on the board
+    x = s.index.to_timestamp()
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    ax.plot(x, s.open_share_research * 100, color=COLORS["research"], lw=2, label="share of arXiv model mentions")
+    ax.plot(x, s.open_share_arena_top10 * 100, color="#555", lw=1.5, ls="--", label="share of Arena top-10 families")
+    ax.set(ylabel="% open-weight", ylim=(0, 100),
+           title="Researchers moved to open-weight models; the quality frontier did not")
+    ax.legend(frameon=False, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(FIGURES / "q2_open_share.png")
+
+
+def fig_q2_bands():
+    att = pd.read_parquet(PROCESSED / "q2_research_attention.parquet")
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    bands = ["top 5", "6-15", ">15"]
+    for k, (ow, color) in enumerate([(False, "#30638e"), (True, "#00798c")]):
+        for b_i, band in enumerate(bands):
+            v = att[(att.band == band) & (att.open_weight == ow)]
+            xs = np.full(len(v), b_i + (k - .5) * .35) + np.random.default_rng(b_i).uniform(-.06, .06, len(v))
+            ax.scatter(xs, v.attention, s=22, color=color, alpha=.8, label=("open" if ow else "closed") if b_i == 0 else None)
+            if len(v):
+                ax.hlines(v.attention.median(), b_i + (k - .5) * .35 - .12, b_i + (k - .5) * .35 + .12, color=color, lw=2)
+    ax.set_xticks(range(3), bands)
+    ax.set(xlabel="Arena debut rank", ylabel="arXiv mentions per 1k CS papers\n(mean over 26 weeks after release)",
+           title="Research attention by debut rank (bars = median)")
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "q2_bands.png")
+
+
+def fig_q3():
+    s = pd.read_parquet(PROCESSED / "q3_brand_shares.parquet")
+    fig, ax = plt.subplots(figsize=(6.4, 5))
+    color = np.where(s.open_share > .75, "#00798c", np.where(s.open_share < .25, "#30638e", "#999"))
+    ax.scatter(s.public_share * 100, s.research_share * 100, s=40 + (s.peak_rating - 1300).clip(0) * .8,
+               c=color, alpha=.85, edgecolor="white")
+    nudge = {"anthropic": (-52, 4), "gemini": (4, 7), "deepseek": (4, -10), "llama": (4, 5)}
+    for b, r in s.iterrows():
+        ax.annotate(b, (r.public_share * 100, r.research_share * 100), fontsize=8,
+                    xytext=nudge.get(b, (4, 3)), textcoords="offset points")
+    x = np.logspace(np.log10(s.public_share.min() * 100), np.log10(s.public_share.max() * 100))
+    slope, inter = np.polyfit(np.log10(s.public_share * 100), np.log10(s.research_share * 100), 1)
+    ax.plot(x, 10 ** inter * x ** slope, color="grey", lw=.8, ls="--")
+    ax.set(xscale="log", yscale="log", xlabel="share of public attention (Wikipedia views, %)",
+           ylabel="share of research attention (arXiv mentions, %)",
+           title="Above the line: research darlings. Below: public darlings\n"
+                 "(teal = open-weight, blue = closed, size = peak Arena rating)")
+    ax.title.set_fontsize(9)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "q3_brands.png")
+
+
+def fig_timeline():
+    """Three layers, small multiples for flagship brands (z-scored within brand and layer)."""
+    wiki = pd.read_parquet(PROCESSED / "wiki_weekly.parquet")
+    arx = pd.read_parquet(PROCESSED / "arxiv_weekly_brand.parquet")
+    arx = arx.assign(v=arx.mentions / arx.n_papers * 1000)
+    ev = pd.read_parquet(PROCESSED / "events.parquet")
+    brands = ["openai", "anthropic", "gemini", "llama", "deepseek", "qwen"]
+    fig, axes = plt.subplots(2, 3, figsize=(12, 5.5), sharex=True)
+    for ax, b in zip(axes.flat, brands):
+        for series, layer in [(wiki[wiki.brand == b].set_index("week").views, "public"),
+                              (arx[arx.brand == b].set_index("week").v, "research")]:
+            s = series.rolling(4, min_periods=1).mean()
+            ax.plot(s.index, (s - s.mean()) / s.std(), color=COLORS[layer], lw=1.3, label=layer)
+        for r in ev[(ev.brand == b) & ev.exclude_reason.isna()].itertuples():
+            ax.axvline(r.t0_week, color="grey", lw=.5, alpha=.6)
+            ax.text(r.t0_week, ax.get_ylim()[1], r.family, rotation=90, fontsize=6, va="top", ha="right", color="grey")
+        ax.set_title(b, fontsize=10)
+        ax.tick_params(axis="x", labelsize=7)
+    axes[0, 0].legend(frameon=False, fontsize=8)
+    fig.supylabel("z-score (4-week rolling)")
+    fig.suptitle("Public (Wikipedia) vs research (arXiv) attention; grey = family releases", y=1.0)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "timeline_flagships.png", bbox_inches="tight")
+
+
 if __name__ == "__main__":
     FIGURES.mkdir(exist_ok=True)
     fig_event_study()
     fig_bt_validation()
     fig_traffic()
+    fig_q2_shares()
+    fig_q2_bands()
+    fig_q3()
+    fig_timeline()
     print("figures written to", FIGURES)

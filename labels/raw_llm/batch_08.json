@@ -1,0 +1,128 @@
+[
+ {
+  "sample_id": "S160",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S161",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S162",
+  "wrong": [],
+  "missed": [],
+  "note": "LLaVA not in list"
+ },
+ {
+  "sample_id": "S163",
+  "wrong": [
+   "anthropic"
+  ],
+  "missed": [],
+  "note": "Claude Code is the agent harness here, not the LLM; the model trained is Qwen3. Judgement call."
+ },
+ {
+  "sample_id": "S164",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S165",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S166",
+  "wrong": [
+   "gemini"
+  ],
+  "missed": [],
+  "note": "Bard match is the paper's own BARD-VL framework in a GitHub URL, not Google Bard"
+ },
+ {
+  "sample_id": "S167",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S168",
+  "wrong": [],
+  "missed": [],
+  "note": "GPT-3 has no family label; openai brand already detected via ChatGPT"
+ },
+ {
+  "sample_id": "S169",
+  "wrong": [],
+  "missed": [],
+  "note": "Speech Llama Omni (LLaMA-Omni) is a Llama-based speech model; accepted as llama brand, borderline"
+ },
+ {
+  "sample_id": "S170",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S171",
+  "wrong": [],
+  "missed": [],
+  "note": "LongCat not in list"
+ },
+ {
+  "sample_id": "S172",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S173",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S174",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S175",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S176",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S177",
+  "wrong": [],
+  "missed": [],
+  "note": "Whisper/MMS not in list"
+ },
+ {
+  "sample_id": "S178",
+  "wrong": [],
+  "missed": [
+   "qwen"
+  ],
+  "note": "Qwen written as \\textbf{Q}wen, LaTeX markup broke the regex; no version given"
+ },
+ {
+  "sample_id": "S179",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]

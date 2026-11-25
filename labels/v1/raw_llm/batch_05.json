@@ -1,0 +1,131 @@
+[
+ {
+  "sample_id": "S100",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S101",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S102",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S103",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S104",
+  "wrong": [],
+  "missed": [],
+  "note": "LLaVA is not a listed brand"
+ },
+ {
+  "sample_id": "S105",
+  "wrong": [
+   "qwen-1"
+  ],
+  "missed": [
+   "qwen"
+  ],
+  "note": "Qwen-72B-Instruct has no explicit version; the -Instruct suffix points to Qwen2+ (Qwen1 used -Chat), so qwen-1 is unsupported and the brand label applies"
+ },
+ {
+  "sample_id": "S106",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S107",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S108",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S109",
+  "wrong": [],
+  "missed": [],
+  "note": "Claude Code and Gemini CLI accepted as brand mentions; Codex is a product name with no listed family, not counted"
+ },
+ {
+  "sample_id": "S110",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S111",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S112",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S113",
+  "wrong": [
+   "deepseek"
+  ],
+  "missed": [
+   "deepseek-v1v2",
+   "deepseek-v3"
+  ],
+  "note": "DeepSeek-v2.5 and DeepSeek-v3 have identifiable versions; the brand label is too coarse"
+ },
+ {
+  "sample_id": "S114",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S115",
+  "wrong": [],
+  "missed": [],
+  "note": "ChatGLM-6B predates glm-4, so the brand label is appropriate"
+ },
+ {
+  "sample_id": "S116",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S117",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S118",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ },
+ {
+  "sample_id": "S119",
+  "wrong": [],
+  "missed": [],
+  "note": ""
+ }
+]
