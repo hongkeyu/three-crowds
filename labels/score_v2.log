@@ -1,5 +1,5 @@
 rows with any input: 63 / 240  (empty rows count as 'all correct, nothing missed')
-inter-annotator: 20 shared papers, 20 (paper, label) decisions, agreement 75.0%, Cohen's kappa = -0.09
+inter-annotator: sheet(s) ['kevin'] not filled in yet -> agreement not computed
 metrics computed on annotator 'llm' (220 papers)
 
 precision (hit stratum, n=110 papers): 97.9%  [95% CI 95.7%, 99.5%]

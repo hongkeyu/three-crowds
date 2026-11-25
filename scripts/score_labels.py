@@ -71,6 +71,12 @@ if __name__ == "__main__":
 
     # ---------------------------------------------------------------- agreement on shared papers
     shared = ann.groupby("sample_id").filter(lambda g: g.annotator.nunique() > 1)
+    filled = {a for a, g in ann.groupby("annotator")
+              if ((g.wrong.map(len) + g.missed.map(len)) > 0).any() or g.notes.notna().any()}
+    blank = set(shared.annotator) - filled
+    if blank:
+        print(f"inter-annotator: sheet(s) {sorted(blank)} not filled in yet -> agreement not computed")
+        shared = shared.iloc[0:0]
     a_items, b_items = [], []
     for sid, g in shared.groupby("sample_id"):
         r = g.set_index("annotator")

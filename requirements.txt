@@ -5,3 +5,7 @@ scipy
 matplotlib
 pyyaml
 pytest
+openpyxl
+nbformat
+nbclient
+ipykernel
