@@ -50,9 +50,9 @@ def fig_bt_validation():
     ax.errorbar(m.rating_official, m.rating_ours, yerr=[m.rating_ours - m.ci_low, m.ci_high - m.rating_ours],
                 fmt="o", ms=3, color="#30638e", ecolor="#30638e55", lw=1)
     ax.set(xlabel="official LMArena rating (snapshot 2025-07-28)", ylabel="our Bradley-Terry rating (95% CI)",
-           title=f"Re-implementation check: Spearman ρ = {rho:.3f}  (n={len(m)})")
+           title=f"Spearman ρ = {rho:.3f}  (n = {len(m)} models)")
     fig.tight_layout()
-    fig.savefig(FIGURES / "bt_validation.png")
+    fig.savefig(FIGURES / "bt_validation.png", bbox_inches="tight")
 
 
 def fig_traffic():
