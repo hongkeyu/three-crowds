@@ -210,7 +210,7 @@ for k, (a_, b_, c) in enumerate(rows):
     text(s, 5.15, y + 0.15, 2.6, 0.4, b_, size=12, bold=True, color=c)
 text(s, 0.6, 5.75, 7.2, 1.0,
      "Accuracy measured on a fresh stratified sample of 220 abstracts. Annotation by an LLM (Claude Fable 5.2, fixed "
-     "prompt), checked by a human on 20 papers. Errors of round 1 were used to fix the regexes, round 2 grades them.",
+     "prompt, raw answers logged). Errors of round 1 were used to fix the regexes, round 2 grades them.",
      size=11, color=MUTED)
 stat(s, 8.5, 1.9, 4.2, "97.9%", "precision  [95.7, 99.5]", RESEARCH)
 stat(s, 8.5, 3.75, 4.2, "82.5%", "recall, weighted by stratum  [72.6, 91.8]", NAVY)
@@ -221,7 +221,7 @@ notes(s, """
 [Kevin, ~40 s] Matching names is the hardest data-cleaning step. Arena changed its naming in 2026, so one
 version has two names. Papers write "Sonnet 3.5" or "Gemini tilde 2.5" from LaTeX. And GLM is also a
 generalized linear model, minimax is game theory, llama is an animal.
-We measured accuracy on a stratified sample: an LLM annotated it, one of us checked 20 papers by hand. We fixed
+We measured accuracy on a stratified sample annotated by an LLM with a fixed prompt. We fixed
 the regexes using round one, and graded on a fresh sample: 98% precision, 83% recall. The misses are spelling
 variants; they lower the counts but don't shift timing, which is what we analyse.
 """)
@@ -349,7 +349,7 @@ s = new()
 header(s, "Appendix", "A5 · Limitations and how we handled them")
 lim = [("Enthusiasts only at platform level", "per-model votes are allocated by the platform"),
        ("Extractor recall ≈ 83%", "misses are spelling variants; they affect levels, not timing"),
-       ("LLM annotation", "fixed prompt, raw answers logged; 20-paper human check"),
+       ("LLM annotation", "fixed prompt, raw answers logged; no human relabelling"),
        ("Public layer is brand-level", "Wikipedia can't separate GPT-4o from GPT-5"),
        ("2026 release dates", "web sources, confidence column in config/release_dates.csv"),
        ("Overlapping releases", "placebo test against weeks ≥ 4 weeks from any release")]

@@ -3,8 +3,7 @@
 Same instructions as the human sheet. Output: labels/labels_llm.xlsx (all 200 unique papers),
 plus labels/raw_llm/*.json with every raw response for auditing.
 
-The LLM is a *second annotator*, not ground truth: the 20 shared papers are re-labelled by
-a human (labels/labels_kevin.xlsx) and score_labels.py reports human-vs-LLM agreement.
+The LLM is the only annotator; score_labels.py computes precision / recall from its labels.
 """
 import json
 import re

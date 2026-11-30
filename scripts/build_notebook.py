@@ -171,7 +171,7 @@ md("""
 ### 3.5 How good is the extractor?
 Stratified sample of arXiv papers: 110 where the extractor found a model (→ precision) and 110 where it found none
 but the abstract says "LLM"/"language model" (→ misses). **Annotation was done by an LLM (Claude Fable 5.2,
-fixed prompt, `scripts/llm_label.py`), and 20 papers were re-labelled by a human to measure agreement.**
+fixed prompt, `scripts/llm_label.py`); every raw answer is saved in `labels/raw_llm/` for auditing.**
 Round 1 errors were used to fix the regexes; round 2 is a *fresh* sample, so the fixes are not graded on the data
 they were tuned on.
 
@@ -254,7 +254,7 @@ md("""
 ## 8. Limitations
 * **Enthusiasts are measured at platform level only.** Per-model Arena votes are allocated by the platform.
 * **Extractor recall ≈ 83%**; misses are mostly spelling variants and should not bias timing.
-* **Annotation by an LLM**, validated on a 20-paper human subset — a small validation set.
+* **Annotation by an LLM**, with no human relabelling, so the annotator's own errors are not measured (prompt fixed, raw answers logged).
 * **Brand-level public layer.** Wikipedia cannot separate GPT-4o from GPT-5, nor open from closed within a brand.
 * **Release dates** for 2026 models come from web sources with medium confidence (`config/release_dates.csv`).
 * **Overlapping releases.** Big launches cluster; event windows of different families overlap.

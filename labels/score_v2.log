@@ -1,5 +1,4 @@
-rows with any input: 63 / 240  (empty rows count as 'all correct, nothing missed')
-inter-annotator: sheet(s) ['kevin'] not filled in yet -> agreement not computed
+rows with any input: 63 / 220  (empty rows count as 'all correct, nothing missed')
 metrics computed on annotator 'llm' (220 papers)
 
 precision (hit stratum, n=110 papers): 97.9%  [95% CI 95.7%, 99.5%]

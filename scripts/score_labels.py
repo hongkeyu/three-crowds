@@ -1,6 +1,6 @@
 """Score the manual labels -> extractor precision / recall + inter-annotator agreement.
 
-Reads labels/labels_<annotator>.xlsx (columns WRONG and MISSED filled in by hand).
+Reads labels/labels_<annotator>.xlsx (WRONG / MISSED columns; labels_llm.xlsx is written by llm_label.py).
 For each (paper, label):
     detected & not WRONG   -> true positive
     detected & WRONG       -> false positive
