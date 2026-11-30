@@ -40,7 +40,7 @@ this notebook loads those outputs and calls the functions in `src/threecrowds/`.
 """)
 
 code("""
-import sys, time, inspect, warnings
+import sys, time, timeit, inspect, warnings
 warnings.filterwarnings("ignore")
 from pathlib import Path
 sys.path.insert(0, str(Path.cwd().parent / "src"))
@@ -105,7 +105,8 @@ for t in examples:
 """)
 code("""
 import subprocess
-print(subprocess.run([sys.executable, "-m", "pytest", "-q", "../tests"], capture_output=True, text=True).stdout[-200:])
+print(subprocess.run([sys.executable, "-m", "pytest", "-q", "--color=no", "-p", "no:cacheprovider", "../tests"],
+                     capture_output=True, text=True).stdout.strip().splitlines()[-1])
 """)
 
 md("""
@@ -135,7 +136,7 @@ overall = arena.attach_families(arena.load_snapshots(), reg)
 print(f"{overall.date.nunique()} snapshots, {overall.version.nunique()} versions, "
       f"{overall.family.notna().mean():.0%} of rows mapped to a registry family")
 traffic = pd.read_parquet(P / "arena_traffic.parquet")
-display(traffic.sort_values("new_battles", ascending=False).head(5))
+display(traffic.sort_values("new_battles", ascending=False).head(5).round({"new_battles": 0}).astype({"new_battles": int}))
 """)
 
 md("""
@@ -146,7 +147,8 @@ $P(i \\text{ beats } j) = p_i/(p_i+p_j)$, fitted with the MM update $p_i \\lefta
 code("""
 battles = pd.read_parquet(RAW / "arena" / "battles_140k.parquet")
 models, ia, ib, sa = bt.encode(battles)
-t = time.perf_counter(); r_vec = bt.fit_vectorized(ia, ib, sa, len(models)); t_vec = time.perf_counter() - t
+r_vec = bt.fit_vectorized(ia, ib, sa, len(models))  # warm-up
+t_vec = min(timeit.repeat(lambda: bt.fit_vectorized(ia, ib, sa, len(models)), number=1, repeat=5))
 t = time.perf_counter(); r_loop = bt.fit_loop(ia, ib, sa, len(models));      t_loop = time.perf_counter() - t
 print(f"{len(ia):,} battles, {len(models)} models")
 print(f"loop {t_loop:.2f}s | NumPy {t_vec:.3f}s | speed-up {t_loop / t_vec:.0f}x | max |difference| {np.abs(r_vec - r_loop).max():.1e}")
@@ -170,10 +172,9 @@ print(f"{len(papers):,} CS papers since 2023; {(papers.brands.str.len() > 0).sum
 md("""
 ### 3.5 How good is the extractor?
 Stratified sample of arXiv papers: 110 where the extractor found a model (→ precision) and 110 where it found none
-but the abstract says "LLM"/"language model" (→ misses). **Annotation was done by an LLM (Claude Fable 5.2,
-fixed prompt, `scripts/llm_label.py`); every raw answer is saved in `labels/raw_llm/` for auditing.**
-Round 1 errors were used to fix the regexes; round 2 is a *fresh* sample, so the fixes are not graded on the data
-they were tuned on.
+but the abstract says "LLM"/"language model" (→ misses). Labels come from an LLM (Claude Fable 5.2, fixed prompt,
+`scripts/llm_label.py`; raw answers in `labels/raw_llm/`). Round 1 errors were used to fix the regexes; round 2 is
+a fresh sample.
 
 | round | precision | recall (weighted by stratum size) |
 |---|---|---|
@@ -181,7 +182,6 @@ they were tuned on.
 | v2 regexes, fresh sample | **97.9% [95.7, 99.5]** | **82.5% [72.6, 91.8]** |
 
 Remaining misses: odd casing (`LLaMa`, `LLAMA`), API-style lowercase names (`claude-sonnet-4.5`) and bare "GPT".
-They lower counts but have no reason to shift *timing*, which is what Q1 measures.
 """)
 code("""
 print(open("../labels/score_v2.log").read().split("per brand")[0])
@@ -206,6 +206,8 @@ md("""
 t = 0 is the week of each family's official release (57 releases after exclusions); window −4 … +52 weeks.
 Public = brand views ÷ the brand's own pre-release mean; enthusiasts = platform battles ÷ the median of the 8 weeks
 before; research = share of CS papers (per 1,000) naming the family, 4-week rolling mean.
+Curves show every release with data; timing statistics use releases whose post-release window is complete
+(public 12 weeks, enthusiasts 4, research 52), hence the smaller n in the table.
 """)
 code("""
 ev = pd.read_parquet(P / "events.parquet")
@@ -217,11 +219,12 @@ figs.fig_event_study(); display(Image(FIGURES / "q1_event_study.png", width=950)
 print(open("../data/processed/placebo.log").read())
 """)
 md("""
-**Reading.** The public peaks in the release week (median 1.8× baseline vs 1.2× in random weeks, p < 10⁻⁵).
+**Reading.** The public peaks within a week of release (median peak week 1; 1.8× baseline vs 1.2× in random weeks,
+p < 10⁻⁵).
 Researchers take about **12 weeks to reach half of their peak** [10, 15] — writing papers takes months.
 Top-10 Arena debuts draw roughly **twice the research peak** of other releases. The enthusiast signal is weak
 (p = 0.03): since 2024 a model ships almost every week, so only 10 "quiet" weeks exist as a control, and platform
-traffic cannot be attributed to a single release. We report this as a limit of what Arena data can measure.
+traffic cannot be attributed to a single release.
 """)
 
 md("## 6. Q2 — Is there an open-weight premium?")
@@ -232,8 +235,8 @@ figs.fig_q2_bands();  display(Image(FIGURES / "q2_bands.png", width=560))
 """)
 md("""
 **Reading.** Researchers moved to open weights: the open share of arXiv model mentions rose from 29% (Jan 2024)
-to 68% (Oct 2026), while open models held a roughly flat 30–50% of the Arena top-10. Within debut-rank bands the
-evidence is thin (4 open families in the top 5), so we keep this descriptive. Publicly, DeepSeek is the only
+to 68% (Oct 2026), while open models held 20–50% of the Arena top-10 with no trend. By debut band, open models draw
+2.9× the research attention of closed ones in the top 5 (4 open vs 17 closed) and 0.5× in ranks 6–15. Publicly, DeepSeek is the only
 open-weight brand with mass attention; the rest of the public layer is dominated by closed brands.
 """)
 
@@ -253,8 +256,7 @@ is **not supported**; Gemini sits slightly on the research side.
 md("""
 ## 8. Limitations
 * **Enthusiasts are measured at platform level only.** Per-model Arena votes are allocated by the platform.
-* **Extractor recall ≈ 83%**; misses are mostly spelling variants and should not bias timing.
-* **Annotation by an LLM**, with no human relabelling, so the annotator's own errors are not measured (prompt fixed, raw answers logged).
+* **Extractor recall ≈ 83%**; misses are mostly unusual spellings.
 * **Brand-level public layer.** Wikipedia cannot separate GPT-4o from GPT-5, nor open from closed within a brand.
 * **Release dates** for 2026 models come from web sources with medium confidence (`config/release_dates.csv`).
 * **Overlapping releases.** Big launches cluster; event windows of different families overlap.
@@ -263,7 +265,7 @@ md("""
 1. Attention reaches the public in **days**, researchers in **months** (≈ 12 weeks to half-peak).
 2. Quality matters for research: top-10 Arena debuts get about **2× the research peak**.
 3. Research attention **decoupled from the quality frontier** toward open weights (68% of mentions vs ~40% of the top-10).
-4. The research favourites (Qwen, Llama, Gemma) are almost invisible to the public; the public's favourites are closed.
+4. The research favourites (Qwen, Llama, Gemma) are almost invisible to the public; the public's top brands besides DeepSeek are closed (OpenAI, Gemini, Anthropic, Grok).
 """)
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3",

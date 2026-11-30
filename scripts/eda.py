@@ -5,6 +5,7 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -61,6 +62,8 @@ if __name__ == "__main__":
         .groupby("m").hit.mean() * 100
     axes[1].plot(share.index.to_timestamp(), share.values, color="#00798c")
     axes[1].set(title="% of CS papers naming a registry model", ylabel="%")
+    axes[1].xaxis.set_major_locator(mdates.YearLocator())
+    axes[1].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     cov.arxiv_papers.sort_values().plot.barh(ax=axes[2], color="#00798c", logx=True, fontsize=5)
     axes[2].set(title="arXiv papers per family (log)")
     fig.tight_layout()

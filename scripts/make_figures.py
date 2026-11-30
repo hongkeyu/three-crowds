@@ -4,6 +4,7 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -28,7 +29,7 @@ def fig_event_study():
     xmax = {"public": 16, "enthusiasts": 16, "research": 52}
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
     for ax, layer in zip(axes, ["public", "enthusiasts", "research"]):
-        g = c[c.layer == layer]
+        g = c[c.layer == layer].dropna(subset=["value"])
         q = g.groupby("rel_week")["value"].quantile([.25, .5, .75]).unstack()
         ax.plot(q.index, q[0.5], color=COLORS[layer], lw=2)
         ax.fill_between(q.index, q[0.25], q[0.75], color=COLORS[layer], alpha=.18)
@@ -141,7 +142,9 @@ def fig_timeline():
             ax.axvline(r.t0_week, color="grey", lw=.5, alpha=.6)
             ax.text(r.t0_week, ax.get_ylim()[1], r.family, rotation=90, fontsize=6, va="top", ha="right", color="grey")
         ax.set_title(b, fontsize=10)
-        ax.tick_params(axis="x", labelsize=7)
+        ax.xaxis.set_major_locator(mdates.YearLocator())
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        ax.tick_params(axis="x", labelsize=8)
     axes[0, 0].legend(frameon=False, fontsize=8)
     fig.supylabel("z-score (4-week rolling)")
     fig.suptitle("Public (Wikipedia) vs research (arXiv) attention; grey = family releases", y=1.0)

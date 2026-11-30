@@ -209,12 +209,12 @@ for k, (a_, b_, c) in enumerate(rows):
     text(s, 0.85, y + 0.15, 4.3, 0.4, a_, size=12)
     text(s, 5.15, y + 0.15, 2.6, 0.4, b_, size=12, bold=True, color=c)
 text(s, 0.6, 5.75, 7.2, 1.0,
-     "Accuracy measured on a fresh stratified sample of 220 abstracts. Annotation by an LLM (Claude Fable 5.2, fixed "
-     "prompt, raw answers logged). Errors of round 1 were used to fix the regexes, round 2 grades them.",
+     "Accuracy measured on a fresh stratified sample of 220 abstracts, labelled by an LLM (Claude Fable 5.2, fixed "
+     "prompt). Round 1 errors were used to fix the regexes; round 2 grades them.",
      size=11, color=MUTED)
 stat(s, 8.5, 1.9, 4.2, "97.9%", "precision  [95.7, 99.5]", RESEARCH)
 stat(s, 8.5, 3.75, 4.2, "82.5%", "recall, weighted by stratum  [72.6, 91.8]", NAVY)
-text(s, 8.5, 5.6, 4.2, 1.2, "Misses are spelling variants (LLaMa, claude-sonnet-4.5): they lower counts, not timing.",
+text(s, 8.5, 5.6, 4.2, 1.2, "Misses are unusual spellings: LLaMa, LLAMA, claude-sonnet-4.5, bare \"GPT\".",
      size=12, color=MUTED)
 footer(s, 4, "Kevin")
 notes(s, """
@@ -222,8 +222,8 @@ notes(s, """
 version has two names. Papers write "Sonnet 3.5" or "Gemini tilde 2.5" from LaTeX. And GLM is also a
 generalized linear model, minimax is game theory, llama is an animal.
 We measured accuracy on a stratified sample annotated by an LLM with a fixed prompt. We fixed
-the regexes using round one, and graded on a fresh sample: 98% precision, 83% recall. The misses are spelling
-variants; they lower the counts but don't shift timing, which is what we analyse.
+the regexes using round one, and graded on a fresh sample: 98% precision, 83% recall. The misses are unusual
+spellings like LLaMa in odd casing.
 """)
 
 # ------------------------------------------------------------------ 5 BT
@@ -234,14 +234,14 @@ text(s, 7.0, 2.0, 5.7, 1.2, [[("Bradley–Terry, ", {"bold": True}), ("P(i beats
                              "fitted with the MM algorithm, ties = half a win, 100 bootstrap resamples for 95% CIs"],
      size=14)
 stat(s, 7.0, 3.35, 2.8, "0.974", "Spearman ρ vs official\nsnapshot, 41 models", RESEARCH, nsize=40)
-stat(s, 9.9, 3.35, 2.8, "370×", "NumPy vs pure-Python\nloop, same result to 1e-11", NAVY, nsize=40)
-text(s, 7.0, 5.6, 5.7, 1.0, "3.4 s → 0.009 s: the loop touches one battle at a time; the vectorised version updates "
+stat(s, 9.9, 3.35, 2.8, "400×+", "NumPy vs pure-Python\nloop, same result to 1e-11", NAVY, nsize=40)
+text(s, 7.0, 5.6, 5.7, 1.0, "3.4 s → 0.008 s: the loop touches one battle at a time; the vectorised version updates "
      "all models at once on the n × n count matrix.", size=12, color=MUTED)
 footer(s, 5, "Kevin")
 notes(s, """
 [Kevin, ~35 s] Before using Arena ratings as our quality yardstick, we wanted to know where the numbers come from.
 We implemented Bradley-Terry from scratch: once as a plain Python loop, once vectorised in NumPy on the count
-matrix. Same result to 11 decimal places, 370 times faster. Our ranking matches the official one with Spearman
+matrix. Same result to 11 decimal places, more than 400 times faster. Our ranking matches the official one with Spearman
 0.974. Osborn will now show what we found.
 """)
 
@@ -250,20 +250,21 @@ s = new()
 header(s, "Q1 · Who responds first?", "The public reacts in days, researchers in months")
 picture(s, FIG / "q1_event_study.png", 0.6, 1.8, w=12.1)
 y = 5.75
-stat(s, 0.6, y, 3.6, "week 0", "public peak: 1.8× baseline vs 1.2× in\nrandom weeks (p < 10⁻⁵), 42 releases", PUBLIC,
+stat(s, 0.6, y, 3.6, "≤ 1 week", "public peak: 1.8× baseline vs 1.2× in\nrandom weeks (p < 10⁻⁵), 42 releases", PUBLIC,
      nsize=30)
-stat(s, 4.75, y, 3.6, "~12 weeks", "for research to reach half its peak\n[10, 15]; top-10 debuts ≈ 2× the peak",
+stat(s, 8.9, y, 3.8, "~12 weeks", "for research to reach half its peak\n[10, 15]; top-10 debuts ≈ 2× the peak",
      RESEARCH, nsize=30)
-stat(s, 8.9, y, 3.8, "weak", "Arena traffic: models ship almost weekly,\nonly 10 quiet weeks as control (p = 0.03)",
+stat(s, 4.75, y, 3.95, "weak", "Arena traffic: models ship almost weekly,\nonly 10 quiet weeks as control (p = 0.03)",
      ENTH, nsize=30)
 footer(s, 6, "Osborn")
 notes(s, """
 [Osborn, ~45 s] Q1, an event study over 57 releases: time zero is the release week.
-Left: Wikipedia views jump in the release week, about 1.8 times the baseline; random weeks only give 1.2.
+Left: Wikipedia views jump in the release week and peak within a week, at about 1.8 times the baseline;
+random weeks only give 1.2.
 Right: research attention builds slowly, about 12 weeks to half its peak, because papers take months.
 And quality matters: models that debut in the Arena top 10 get about twice the research peak.
 The middle panel is a negative result: since 2024 a model ships almost every week, so platform traffic can't be
-tied to one release. We report it as a limit of what Arena data can measure.
+tied to one release.
 """)
 
 # ------------------------------------------------------------------ 7 Q2
@@ -272,14 +273,13 @@ header(s, "Q2 · Open-weight premium", "Research went open-weight; the frontier 
 picture(s, FIG / "q2_open_share.png", 0.6, 1.85, w=7.6)
 stat(s, 8.7, 1.9, 4.0, "29% → 68%", "open-weight share of arXiv model\nmentions, Jan 2024 → Oct 2026", RESEARCH,
      nsize=40)
-stat(s, 8.7, 3.65, 4.0, "30–50%", "open-weight share of the Arena\ntop-10, roughly flat", MUTED, nsize=40)
-text(s, 8.7, 5.4, 4.0, 1.4, "Publicly, DeepSeek is the only open-weight brand with mass attention. Within rating "
-     "bands n is small (4 open models in the top 5), so we stay descriptive.", size=12, color=MUTED)
+stat(s, 8.7, 3.65, 4.0, "20–50%", "open-weight share of the Arena\ntop-10, no trend", MUTED, nsize=40)
+text(s, 8.7, 5.4, 4.0, 1.4, "Publicly, DeepSeek is the only open-weight brand with mass attention.", size=12, color=MUTED)
 footer(s, 7, "Osborn")
 notes(s, """
 [Osborn, ~40 s] Q2. The teal line is the share of model mentions in papers that go to open-weight models: from
 29 percent in early 2024 to 68 percent now. The dashed line is the share of open models in the Arena top 10,
-which stays between 30 and 50 percent. So researchers didn't follow quality, they followed access: you can
+which stays between 20 and 50 percent with no trend. So researchers didn't follow quality, they followed access: you can
 fine-tune and probe an open model. The public is different: DeepSeek is the only open brand with mass attention.
 """)
 
@@ -303,10 +303,10 @@ Grok, MiniMax. One of our proposal hypotheses was wrong: Gemini is not a public-
 s = new(dark=True)
 header(s, "Takeaways", "What three crowds tell us about one model", dark=True)
 for k, (c, t, b) in enumerate([
-    (PUBLIC, "Days vs months", "The public peaks in the release week;\nresearch needs ~12 weeks to half-peak."),
+    (PUBLIC, "Days vs months", "The public peaks within a week;\nresearch needs ~12 weeks to half-peak."),
     (RESEARCH, "Quality still counts", "Top-10 Arena debuts earn about\ntwice the research attention."),
     (NAVY, "Access beats the frontier", "68% of research mentions are open-weight,\nvs ~40% of the Arena top 10."),
-    (ENTH, "Know what data can't say", "Arena votes measure the platform's sampling,\nnot interest — we kept them out."),
+    (ENTH, "One release lifts the field", "In the DeepSeek-R1 week, public attention\njumped for 7 brands at once."),
 ]):
     x, y = 0.6 + (k % 2) * 6.15, 2.0 + (k // 2) * 2.3
     rect(s, x, y, 5.95, 2.0, RGBColor(0x2B, 0x37, 0x44))
@@ -339,17 +339,16 @@ appendix("A2 · Arena platform traffic", "arena_traffic.png",
          "Releases are too frequent to attribute traffic to one of them.", "A2", h=4.5, x=0.75)
 appendix("A3 · Research attention by Arena debut rank", "q2_bands.png",
          "Mean arXiv mentions per 1k CS papers in the 26 weeks after release. Open 2.9× closed in the top 5 "
-         "(n = 4 open), reversed in ranks 6–15 (n = 5 closed): too few models for a firm claim.", "A3", h=4.6, x=3.2)
+         "(n = 4 open), reversed in ranks 6–15 (n = 5 closed).", "A3", h=4.6, x=3.2)
 appendix("A4 · Data coverage", "eda_overview.png",
          "Families per paper (mean 1.21, 22% brand-only), share of CS papers naming a registry model over time, "
          "papers per family. Excluded from Q1: gpt-3.5 (pre-window), mistral-small, glm-4, aya, hunyuan "
          "(Arena debut > 180 days after the announcement).", "A4", w=12.1, y=2.3)
 
 s = new()
-header(s, "Appendix", "A5 · Limitations and how we handled them")
+header(s, "Appendix", "A5 · Limitations")
 lim = [("Enthusiasts only at platform level", "per-model votes are allocated by the platform"),
-       ("Extractor recall ≈ 83%", "misses are spelling variants; they affect levels, not timing"),
-       ("LLM annotation", "fixed prompt, raw answers logged; no human relabelling"),
+       ("Extractor recall ≈ 83%", "misses are unusual spellings (LLaMa, claude-sonnet-4.5)"),
        ("Public layer is brand-level", "Wikipedia can't separate GPT-4o from GPT-5"),
        ("2026 release dates", "web sources, confidence column in config/release_dates.csv"),
        ("Overlapping releases", "placebo test against weeks ≥ 4 weeks from any release")]

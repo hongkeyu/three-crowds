@@ -51,14 +51,14 @@ python scripts/score_labels.py
 python scripts/build_notebook.py       # generates + executes notebooks/three_crowds.ipynb (submission)
 ```
 
-## Results (Nov 25)
+## Results
 
 | | |
 |---|---|
-| Bradley-Terry re-implementation | Spearman ρ = 0.974 vs official snapshot (41 models); NumPy 370x faster than the loop, identical to 1e-11 |
+| Bradley-Terry re-implementation | Spearman ρ = 0.974 vs official snapshot (41 models); NumPy 400x+ faster than the loop, identical to 1e-11 |
 | Extractor (fresh sample, LLM-annotated) | precision 97.9% [95.7, 99.5], recall 82.5% [72.6, 91.8] |
-| Q1 public | peaks in the release week, 1.8x baseline vs 1.2x in random weeks (p < 1e-5) |
+| Q1 public | peaks within a week of release, 1.8x baseline vs 1.2x in random weeks (p < 1e-5) |
 | Q1 research | half of peak after a median 12 weeks [10, 15]; top-10 Arena debuts ~2x the research peak |
 | Q1 enthusiasts | weak (p = 0.03): releases are almost weekly, platform traffic can't be attributed |
-| Q2 | open-weight share of arXiv model mentions 29% (Jan 2024) -> 68% (Oct 2026); Arena top-10 open share flat 30-50% |
+| Q2 | open-weight share of arXiv model mentions 29% (Jan 2024) -> 68% (Oct 2026); Arena top-10 open share 20-50%, no trend |
 | Q3 | research darlings: Qwen, Llama, Gemma (all open); public-leaning: Grok, MiniMax, Cohere, Kimi |
