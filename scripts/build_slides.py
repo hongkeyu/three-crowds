@@ -177,7 +177,7 @@ rect(s, 5.45, 1.95, 3.3, 4.65, INK)
 text(s, 5.7, 2.15, 2.9, 0.5, "ModelRegistry", size=20, bold=True, color=WHITE, font=HEAD)
 text(s, 5.7, 2.75, 2.9, 3.7, ["16 brands → 62 families → versions", "",
                               "Arena name → family", "brand → Wikipedia titles", "text → families mentioned", "",
-                              "YAML config + 50 pytest cases"],
+                              "YAML config + 74 pytest cases"],
      size=13, color=RGBColor(0xCB, 0xD2, 0xD9))
 a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(8.9), Inches(4.1), Inches(0.55), Inches(0.35))
 a.fill.solid(); a.fill.fore_color.rgb = MUTED; a.line.fill.background()

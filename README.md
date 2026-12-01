@@ -51,6 +51,18 @@ python scripts/score_labels.py
 python scripts/build_notebook.py       # generates + executes notebooks/three_crowds.ipynb (submission)
 ```
 
+## Data-cleaning notes
+
+- **Arena renaming.** On 2026-10-15 LMArena switched every model from slugs to display names
+  (`claude-opus-5.5-high` -> `Claude Opus 5.5 (High)`) and recounted votes. `version_key` maps both styles to
+  the same key, so all 415 versions continue across the switch; the recount's negative vote diffs are clipped to 0.
+- **Cumulative vote counts.** Weekly platform traffic = per-version diffs between consecutive snapshots, halved
+  (two models per battle) and spread over the days each diff covers.
+- **Wikipedia renames.** The Pageviews API keeps each title's history separate (`Bard (chatbot)` vs
+  `Gemini (chatbot)`), so a brand's views are summed over all its titles in `config/registry.yaml`.
+- **Ambiguous names in abstracts.** Regexes exclude big-O `O(1)`, *grokking*, generalized linear models and minimax
+  optimisation; see `tests/test_registry.py`.
+
 ## Results
 
 | | |

@@ -96,3 +96,48 @@ def test_false_positives_rejected(reg, text):
 def test_brand_only_mention(reg):
     m = reg.find_mentions("We prompt Claude to rate the answers.")
     assert m.brands == {"anthropic"} and m.families == frozenset()
+
+
+# ---------------------------------------------------------------- cross-check cases
+# Edge cases collected while building a second, independent pipeline (O. Wang).
+@pytest.mark.parametrize("name, org, family", [
+    ("o3-2025-04-16", "openai", "o-series"),
+    ("gpt-oss-120b", "openai", "gpt-oss"),                # open-weight line, own family
+    ("gemini-2.5-pro", "google", "gemini-2.5"),
+    ("gemma-3-27b-it", "google", "gemma-3"),
+    ("gemma-2-9b-it-simpo", "princeton", None),           # third-party fine-tune
+    ("llama-3-70b-instruct", "meta", "llama-3"),
+    ("qwq-32b", "alibaba", "qwq"),
+    ("deepseek-r1", "deepseek", "deepseek-r1"),
+    ("mixtral-8x22b-instruct-v0.1", "mistral", "mistral-open"),
+    ("kimi-k2-0711-preview", "moonshot", "kimi-k2"),
+    ("glm-4.5", "zai", "glm-4.5"),
+    ("minimax-m1", "minimax", "minimax-m"),
+    ("vicuna-33b", None, None),
+])
+def test_family_of_arena_cross_check(reg, name, org, family):
+    assert reg.family_of_arena(name, org) == family
+
+
+@pytest.mark.parametrize("text, families", [
+    ("We compare ChatGPT, GPT-4 and GPT-4o.", {"gpt-4", "gpt-4o"}),
+    ("The algorithm runs in O(1) time.", set()),          # big-O, not o1
+    ("We study grokking in transformers.", set()),        # not Grok
+    ("We fit a GLM with a logit link.", set()),           # generalized linear model
+    ("A minimax optimization objective.", set()),         # game theory
+    ("We fine-tune MiniMax-M1.", {"minimax-m"}),
+    ("We evaluate ChatGLM and GLM-4.5.", {"glm-4.5"}),
+    ("Qwen2.5-7B and QwQ-32B are open models.", {"qwen2.5", "qwq"}),
+])
+def test_family_mentions_cross_check(reg, text, families):
+    assert reg.find_mentions(text).families == families
+
+
+@pytest.mark.parametrize("before, after", [
+    ("gemini-4-argon-high", "Gemini 4 Argon (High)"),
+    ("claude-opus-5.5-high", "Claude Opus 5.5 (High)"),
+    ("claude-fable-5.1-max", "Claude Fable 5.1 (Max)"),
+])
+def test_arena_rename_2026_10_15(before, after):
+    """LMArena switched every model to display names on 2026-10-15; both must map to one version."""
+    assert version_key(before) == version_key(after)

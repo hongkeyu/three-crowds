@@ -35,7 +35,9 @@ def _get_json(url: str, retries: int = 4) -> dict:
             if err.code == 404:          # no views recorded for this title (yet)
                 return {"items": []}
             if err.code == 429 and attempt < retries - 1:
-                time.sleep(3 * (attempt + 1))
+                # honour the server's Retry-After header, else exponential backoff
+                retry_after = err.headers.get("Retry-After", "")
+                time.sleep(int(retry_after) if retry_after.isdigit() else 2 ** (attempt + 1))
                 continue
             raise
     raise RuntimeError(f"gave up on {url}")
