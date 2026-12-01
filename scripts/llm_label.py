@@ -7,8 +7,8 @@ The LLM is the only annotator; score_labels.py computes precision / recall from 
 """
 import json
 import os
-import shutil
 import re
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
