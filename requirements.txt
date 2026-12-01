@@ -9,3 +9,4 @@ openpyxl
 nbformat
 nbclient
 ipykernel
+python-pptx

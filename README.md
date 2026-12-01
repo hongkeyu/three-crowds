@@ -26,7 +26,7 @@ tests/          pytest for the registry (name mapping, true and false positives)
 
 ## Reproduce
 
-Python 3.10 with pandas, pyarrow, numpy, scipy, matplotlib, pyyaml, pytest, openpyxl, nbformat + nbclient + ipykernel. Kaggle API token for arXiv.
+Python 3.10 with pandas, pyarrow, numpy, scipy, matplotlib, pyyaml, pytest, openpyxl, python-pptx, nbformat + nbclient + ipykernel (`pip install -r requirements.txt`). Kaggle API token for arXiv.
 
 ```bash
 # raw data (not in git)

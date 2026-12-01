@@ -6,6 +6,8 @@ plus labels/raw_llm/*.json with every raw response for auditing.
 The LLM is the only annotator; score_labels.py computes precision / recall from its labels.
 """
 import json
+import os
+import shutil
 import re
 import subprocess
 import sys
@@ -21,7 +23,7 @@ from threecrowds.common import REGISTRY_YAML, ROOT  # noqa: E402
 from threecrowds.registry import ModelRegistry  # noqa: E402
 
 MODEL = "claude-fable-5-2"
-HERMES = Path.home() / ".hermes/hermes-agent/venv/bin/hermes"
+HERMES = os.environ.get("HERMES_BIN") or shutil.which("hermes") or "hermes"
 LABELS = ROOT / "labels"
 RAW = LABELS / "raw_llm"
 BATCH, WORKERS = 20, 3
