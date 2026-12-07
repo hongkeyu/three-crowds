@@ -65,10 +65,10 @@ md("""
 
 | layer | source | granularity | range |
 |---|---|---|---|
-| public | Wikimedia Pageviews REST API (50 article titles) | daily views per title → weekly per brand | 2023-01 → 2026-10 |
-| quality / enthusiasts | `lmarena-ai/leaderboard-dataset` (HF, CC-BY-4.0) | 253 official snapshots, 1.2M rows | 2023-05 → 2026-10 |
-| quality (validation) | `lmarena-ai/arena-human-preference-140k` | 135,634 raw battles | 2025-04 → 2025-07 |
-| researchers | Kaggle `Cornell-University/arxiv` (CC0) | 2.9M papers, 5.6 GB JSON lines | filtered to CS, 2023+ |
+| public | [Wikimedia Pageviews REST API](https://wikimedia.org/api/rest_v1/) (50 article titles) | daily views per title → weekly per brand | 2023-01 → 2026-10 |
+| quality / enthusiasts | [`lmarena-ai/leaderboard-dataset`](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (HF, CC-BY-4.0) | 253 official snapshots, 1.2M rows | 2023-05 → 2026-10 |
+| quality (validation) | [`lmarena-ai/arena-human-preference-140k`](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k) | 135,634 raw battles | 2025-04 → 2025-07 |
+| researchers | Kaggle [`Cornell-University/arxiv`](https://www.kaggle.com/datasets/Cornell-University/arxiv) (CC0) | 2.9M papers, 5.6 GB JSON lines | filtered to CS, 2023+ |
 | release dates | hand-curated `config/release_dates.csv` | 62 families | official announcements |
 
 **Granularity mismatch.** The public knows *brands* (ChatGPT), Arena ranks *versions* (`gpt-4o-2024-08-06`),

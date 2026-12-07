@@ -319,7 +319,7 @@ for k, (c, t, b) in enumerate([
     rect(s, x, y, 0.09, 2.0, c)
     text(s, x + 0.35, y + 0.25, 5.4, 0.5, t, size=20, bold=True, color=WHITE, font=HEAD)
     text(s, x + 0.35, y + 0.9, 5.4, 1.0, b, size=14, color=RGBColor(0xCB, 0xD2, 0xD9))
-text(s, 0.6, 6.75, 12, 0.4, "Code: github.com/hongkeyu/three-crowds  ·  appendix follows", size=12,
+text(s, 0.6, 6.75, 12, 0.4, "Code: github.com/hongkeyu/three-crowds  ·  data links in appendix A6", size=12,
      color=RGBColor(0x9A, 0xA5, 0xB1))
 notes(s, """
 [Osborn, ~30 s] Four takeaways. Attention reaches the public in days and researchers in months. Quality still
@@ -363,6 +363,22 @@ for k, (a_, b_) in enumerate(lim):
     x, y = 0.6 + (k % 2) * 6.15, 1.95 + (k // 2) * 1.55
     card(s, x, y, 5.95, 1.35, NAVY, a_, b_, title_size=15, body_size=13)
 footer(s, "A5", "Q&A")
+
+s = new()
+header(s, "Appendix", "A6 · Data sources")
+src = [(PUBLIC, "Public · Wikipedia pageviews",
+        "Wikimedia Pageviews REST API\nwikimedia.org/api/rest_v1/metrics/pageviews"),
+       (ENTH, "Enthusiasts + quality · LMArena leaderboard",
+        "253 snapshots, CC-BY-4.0\nhuggingface.co/datasets/lmarena-ai/leaderboard-dataset"),
+       (NAVY, "Rating validation · LMArena raw battles",
+        "135,634 battles, Apr–Jul 2025\nhuggingface.co/datasets/lmarena-ai/arena-human-preference-140k"),
+       (RESEARCH, "Researchers · arXiv metadata",
+        "2.9M papers, 5.6 GB, CC0\nkaggle.com/datasets/Cornell-University/arxiv")]
+for k, (c, a_, b_) in enumerate(src):
+    x, y = 0.6 + (k % 2) * 6.15, 1.95 + (k // 2) * 2.1
+    card(s, x, y, 5.95, 1.85, c, a_, b_, title_size=15, body_size=12)
+text(s, 0.6, 6.3, 12, 0.4, "Release dates: hand-curated, config/release_dates.csv in the repo", size=12, color=MUTED)
+footer(s, "A6", "Q&A")
 
 OUT.parent.mkdir(exist_ok=True)
 prs.save(OUT)

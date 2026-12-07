@@ -51,6 +51,14 @@ python scripts/score_labels.py
 python scripts/build_notebook.py       # generates + executes notebooks/three_crowds.ipynb (submission)
 ```
 
+## Data sources
+
+- Public: Wikimedia Pageviews REST API, <https://wikimedia.org/api/rest_v1/>
+- Enthusiasts + quality: LMArena leaderboard snapshots, <https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset>
+- Rating validation: LMArena raw battles, <https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k>
+- Researchers: arXiv metadata, <https://www.kaggle.com/datasets/Cornell-University/arxiv>
+- Release dates: hand-curated, `config/release_dates.csv`
+
 ## Data-cleaning notes
 
 - **Arena renaming.** On 2026-10-15 LMArena switched every model from slugs to display names
