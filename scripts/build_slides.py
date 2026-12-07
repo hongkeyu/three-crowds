@@ -318,7 +318,8 @@ text(s, 0.6, 6.75, 12, 0.4, "Code: github.com/hongkeyu/three-crowds  ·  appendi
 notes(s, """
 [Osborn, ~30 s] Four takeaways. Attention reaches the public in days and researchers in months. Quality still
 counts: top-10 debuts get twice the research attention. But researchers follow access more than the frontier.
-And a methodological one: know what your data can't measure. Thank you, happy to take questions.
+And one release can lift the whole field: in the DeepSeek-R1 week, public attention jumped for seven
+brands at once. Thank you, happy to take questions.
 """)
 
 # ------------------------------------------------------------------ appendix
