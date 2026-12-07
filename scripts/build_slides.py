@@ -259,7 +259,8 @@ stat(s, 4.75, y, 3.95, "weak", "Arena traffic: models ship almost weekly,\nonly 
      ENTH, nsize=30)
 footer(s, 6, "Osborn")
 notes(s, """
-[Osborn, ~45 s] Q1, an event study over 57 releases: time zero is the release week.
+[Osborn, ~55 s] Q1, an event study over 57 releases: time zero is the release week. In each panel the line is
+the median across releases, and the shaded band is the middle half.
 Left: Wikipedia views jump in the release week and peak within a week, at about 1.8 times the baseline;
 random weeks only give 1.2. That comparison is a placebo test: we took weeks far from any release and computed
 the same bump, and real releases beat them with p below ten to the minus five.
@@ -296,7 +297,8 @@ card(s, 7.4, 5.4, 5.3, 1.4, NAVY, "Our hypothesis, rejected", "“Gemini = publi
      "slightly on the research side", body_size=13)
 footer(s, 8, "Osborn")
 notes(s, """
-[Osborn, ~35 s] Q3: each brand's share of public attention against its share of research attention, log scale.
+[Osborn, ~35 s] Q3: each dot is a brand, plotted by its share of public attention against its share of research attention,
+on a log scale.
 ChatGPT alone holds 87 percent of public views, so we read distance from the trend line, not raw ratios.
 Above the line, research darlings: Qwen, Llama, Gemma, all open. Below, brands the public likes more:
 Grok, MiniMax. DeepSeek and OpenAI sit right on the line: big with both crowds.
