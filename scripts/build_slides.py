@@ -156,7 +156,8 @@ notes(s, """
 [Kevin, ~40 s] Three crowds. The public: we use Wikipedia pageviews. Enthusiasts: people who test models on
 LMArena. Researchers: we count model names in arXiv abstracts.
 One design decision matters: on Arena you don't pick which models you vote on, the platform does. So a model's
-vote count tells you about the platform's sampling, not about interest. We use Arena ratings as a quality
+vote count tells you about the platform's sampling, not about interest. New models, for example, are shown to
+voters much more often while their rating settles. We use Arena ratings as a quality
 yardstick, and only total platform traffic as the enthusiast signal.
 Three questions: who reacts first, is there an open-weight premium, and who is a star with only one crowd.
 """)
@@ -241,7 +242,7 @@ footer(s, 5, "Kevin")
 notes(s, """
 [Kevin, ~35 s] Before using Arena ratings as our quality yardstick, we wanted to know where the numbers come from.
 We implemented Bradley-Terry from scratch: once as a plain Python loop, once vectorised in NumPy on the count
-matrix. Same result to 11 decimal places, more than 400 times faster. Our ranking matches the official one with Spearman
+matrix. Ties count as half a win, and we bootstrap a hundred times for confidence intervals. Same result to 11 decimal places, more than 400 times faster. Our ranking matches the official one with Spearman
 0.974. Osborn will now show what we found.
 """)
 
@@ -260,7 +261,8 @@ footer(s, 6, "Osborn")
 notes(s, """
 [Osborn, ~45 s] Q1, an event study over 57 releases: time zero is the release week.
 Left: Wikipedia views jump in the release week and peak within a week, at about 1.8 times the baseline;
-random weeks only give 1.2.
+random weeks only give 1.2. That comparison is a placebo test: we took weeks far from any release and computed
+the same bump, and real releases beat them with p below ten to the minus five.
 Right: research attention builds slowly, about 12 weeks to half its peak, because papers take months.
 And quality matters: models that debut in the Arena top 10 get about twice the research peak.
 The middle panel is a negative result: since 2024 a model ships almost every week, so platform traffic can't be
@@ -280,7 +282,8 @@ notes(s, """
 [Osborn, ~40 s] Q2. The teal line is the share of model mentions in papers that go to open-weight models: from
 29 percent in early 2024 to 68 percent now. The dashed line is the share of open models in the Arena top 10,
 which stays between 20 and 50 percent with no trend. So researchers didn't follow quality, they followed access: you can
-fine-tune and probe an open model. The public is different: DeepSeek is the only open brand with mass attention.
+fine-tune and probe an open model. The public is different: DeepSeek is the only open brand with mass attention. Appendix A3 breaks this down by
+Arena debut rank.
 """)
 
 # ------------------------------------------------------------------ 8 Q3
@@ -296,7 +299,8 @@ notes(s, """
 [Osborn, ~35 s] Q3: each brand's share of public attention against its share of research attention, log scale.
 ChatGPT alone holds 87 percent of public views, so we read distance from the trend line, not raw ratios.
 Above the line, research darlings: Qwen, Llama, Gemma, all open. Below, brands the public likes more:
-Grok, MiniMax. One of our proposal hypotheses was wrong: Gemini is not a public-only brand.
+Grok, MiniMax. DeepSeek and OpenAI sit right on the line: big with both crowds.
+One of our proposal hypotheses was wrong: Gemini is not a public-only brand.
 """)
 
 # ------------------------------------------------------------------ 9 conclusions
